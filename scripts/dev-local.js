@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,8 +9,8 @@ const databaseCli = path.join(root, 'node_modules', '@electric-sql', 'pglite-soc
 const databaseDir = path.join(root, 'data', 'gamevault-pglite');
 const env = {
   ...process.env,
-  DATABASE_URL: 'postgres://postgres:postgres@127.0.0.1:5432/postgres',
-  JWT_SECRET: process.env.JWT_SECRET || 'gamevault-local-demo-only-secret-change-before-deployment',
+  DATABASE_URL: process.env.DATABASE_URL || 'postgresql://postgres:' + randomBytes(32).toString('hex') + '@127.0.0.1:5432/postgres',
+  JWT_SECRET: process.env.JWT_SECRET || randomBytes(32).toString('hex'),
   PGLITE_DEMO: 'true',
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
 };
