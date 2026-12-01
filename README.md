@@ -56,13 +56,25 @@ On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a 
 
 ### 2. Start the app with the no-install local database
 
-This starts an embedded PostgreSQL engine with persistent files in `data/gamevault-pglite/`, initializes the schema and demo records, then starts the API and frontend:
+This starts an embedded PostgreSQL engine with persistent files in `data/gameonn-pglite/`, initializes the schema and demo records, then starts the API and frontend:
 
 ```bash
 npm run dev:local
 ```
 
 The embedded database is for local coursework/demo use. For a standard PostgreSQL 16 server, use the Docker option below.
+
+### Database name
+
+The PostgreSQL database name for fresh Docker setups is `GameONN`. The database role remains `gamevault` so existing credentials continue to work. If you already initialized a Docker database as `gamevault`, changing `POSTGRES_DB` alone does not rename it because PostgreSQL keeps the existing volume. Stop the API and disconnect DBeaver from that database, connect DBeaver to the maintenance database named `postgres`, and run:
+
+```sql
+ALTER DATABASE gamevault RENAME TO "GameONN";
+```
+
+Then update `POSTGRES_DB=GameONN` and change the database segment at the end of `DATABASE_URL` to `/GameONN`, preserving the existing host, username, password, and query options. Reconnect DBeaver to database `GameONN`. The `data/gameonn-pglite/` directory is the persistent local demo database path.
+
+The Vercel deployment uses Neon-provisioned `DATABASE_URL` secrets. The app continues to use that existing connection; changing local Docker defaults does not create or switch Vercel to a new database. Leave the integration-generated Vercel variables intact unless the Neon database itself is renamed and its connection URLs are regenerated.
 
 ### Standard PostgreSQL 16 setup with Docker
 
@@ -103,7 +115,7 @@ See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example requ
 
 ## Report and verification
 
-- [`docs/SteamONN_Project_Report.pdf`](docs/SteamONN_Project_Report.pdf): formatted four-page project report.
+- [`docs/SteamONN_Project_Report.pdf`](docs/SteamONN_Project_Report.pdf): formatted six-page project report with ER diagram and normalization appendices.
 - [`docs/project-report.md`](docs/project-report.md): editable Markdown version of the report.
 - [`docs/verification-checklist.md`](docs/verification-checklist.md): feature-by-feature manual verification record.
 - [`docs/presentation.html`](docs/presentation.html): a short, browser-based black-and-gold class presentation (arrow keys or on-screen controls).

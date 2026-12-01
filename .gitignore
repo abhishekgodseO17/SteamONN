@@ -10,5 +10,6 @@ public/
 coverage/
 data/*.sqlite*
 data/gamevault-pglite/
+data/gameonn-pglite/
 outputs/
 work/
