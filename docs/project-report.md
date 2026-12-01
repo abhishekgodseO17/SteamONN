@@ -139,9 +139,13 @@ In the explanation, connect each screen to the tables it reads or changes. For c
 
 ## Verification and limitations
 
-The current deployed storefront was verified to load 22 catalog records. The login page and auth API were also checked with synthetic invalid credentials, which returned a visible validation message. That check confirms routing and error display; it does not verify a valid user account. The verification checklist at [`verification-checklist.md`](verification-checklist.md) lists further manual checks for registration, CRUD, checkout, and role permissions.
+The repository seed includes 22 games. In the current hosted check, the storefront shell loaded but the catalog displayed a deployment error and zero games. The login page and auth API were checked with synthetic invalid credentials, which returned a visible validation message; this confirms routing and error display, not a valid-account login. The verification checklist at [`verification-checklist.md`](verification-checklist.md) lists further manual checks for registration, CRUD, checkout, and role permissions.
 
 The project simulates purchases and does not integrate with payment processing, DRM, or a commercial game distribution service. A valid account login and full transaction flow should be demonstrated with the class environment's configured database and account.
+
+## UI screenshot evidence
+
+One supplied storefront capture is saved at [`screenshots/steamonn-storefront.jpg`](screenshots/steamonn-storefront.jpg). The hosted catalog showed zero games at capture time, so this image documents the storefront layout only. Capture game details, order confirmation, reviews, admin editing, and mobile layout from the seeded local app for the final submission.
 
 ## Project links
 

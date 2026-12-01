@@ -103,7 +103,7 @@ See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example requ
 - [`docs/SteamONN_Project_Documentation.docx`](docs/SteamONN_Project_Documentation.docx): editable Word report for submission.
 - [`docs/verification-checklist.md`](docs/verification-checklist.md): feature-by-feature manual verification record.
 - [`docs/presentation.html`](docs/presentation.html): a short, browser-based black-and-gold class presentation (arrow keys or on-screen controls).
-- Screenshots for the class submission can be saved under `docs/screenshots/` while running the seeded app.
+- [`docs/screenshots/steamonn-storefront.jpg`](docs/screenshots/steamonn-storefront.jpg): supplied SteamONN storefront capture. It shows zero games because the hosted catalog was failing when captured; take fresh seeded local screenshots for game details, checkout, reviews, admin, and mobile views.
 
 ## Troubleshooting
 
