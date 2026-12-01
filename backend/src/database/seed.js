@@ -26,8 +26,8 @@ const games = [
   { title:'Hades II', app:1145350, developer:'Supergiant Games', publisher:'Supergiant Games', date:'2024-05-06', price:29.99, discount:0, genres:['Action','Indie','RPG'], featured:false, description:'Battle beyond the Underworld using dark sorcery in this next chapter of the rogue-like dungeon crawler.' },
 ];
 
-export async function seedDatabase({ includeDemoAccounts = process.env.VERCEL !== '1' } = {}) {
-  const client = await pool.connect();
+export async function seedDatabase({ includeDemoAccounts = process.env.VERCEL !== '1', connection = null } = {}) {
+  const client = connection || await pool.connect();
   try {
     await client.query('BEGIN');
     let playerId = null;
@@ -61,7 +61,7 @@ export async function seedDatabase({ includeDemoAccounts = process.env.VERCEL !=
     }
     await client.query('COMMIT');
     console.log(`Seeded ${games.length} games and ${genreNames.length} genres${playerId ? ', plus local demo accounts' : ''}.`);
-  }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+  }catch(error){await client.query('ROLLBACK');throw error;}finally{if (!connection) client.release();}
 }
 
 if (process.argv[1]?.endsWith('seed.js')) seedDatabase().then(()=>pool.end()).catch(async error=>{console.error(error);await pool.end();process.exitCode=1;});
