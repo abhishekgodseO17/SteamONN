@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const databaseCli = path.join(root, 'node_modules', '@electric-sql', 'pglite-socket', 'dist', 'scripts', 'server.js');
-const databaseDir = path.join(root, 'data', 'gamevault-pglite');
+const databaseDir = path.join(root, 'data', 'gameonn-pglite');
 const env = {
   ...process.env,
   DATABASE_URL: process.env.DATABASE_URL || 'postgresql://postgres:' + randomBytes(32).toString('hex') + '@127.0.0.1:5432/postgres',
@@ -27,7 +27,7 @@ function start(command, args, label) {
   });
   child.once('exit', (code) => {
     if (!shuttingDown && code !== 0) {
-      console.error(`${label} stopped with code ${code}.`);
+      console.error(`${label} stopped with code ${code} .`);
       void shutdown(code || 1);
     }
   });
@@ -55,7 +55,7 @@ function run(command, args, label) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd: root, env, stdio: 'inherit', windowsHide: true });
     child.once('error', reject);
-    child.once('exit', (code) => code === 0 ? resolve() : reject(new Error(`${label} exited with code ${code}.`)));
+    child.once('exit', (code) => code === 0 ? resolve() : reject(new Error(`${label} exited with code ${code} .`)));
   });
 }
 
@@ -79,9 +79,9 @@ try {
   await waitForDatabase(children[0]);
   console.log('Embedded PostgreSQL is ready. Creating schema and demo data…');
   await run(process.execPath, ['backend/src/database/init.js'], 'Database initialization');
-  console.log('Starting GameVault API and storefront. Press Ctrl+C to stop.');
-  start(process.execPath, ['backend/src/index.js'], 'GameVault API');
-  start(process.execPath, ['node_modules/vite/bin/vite.js', '--config', 'frontend/vite.config.js', '--host', '0.0.0.0'], 'GameVault frontend');
+  console.log('Starting SteamONN API and storefront. Press Ctrl+C to stop.');
+  start(process.execPath, ['backend/src/index.js'], 'SteamONN API');
+  start(process.execPath, ['node_modules/vite/bin/vite.js', '--config', 'frontend/vite.config.js', '--host', '0.0.0.0'], 'SteamONN frontend');
 } catch (error) {
   console.error(error.message);
   await shutdown(1);
