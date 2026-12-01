@@ -51,6 +51,101 @@ The schema has 13 related tables. The complete SQL is in ../database/schema.sql;
 | wishlist | PK wishlist_id; FKs to user and game; unique user/game entry. |
 | reviews | PK review_id; FKs to user and game; one rating and review per user/game pair. |
 
+### Entity relationship diagram
+
+The diagram below shows the 13 tables in the PostgreSQL schema, their primary and foreign keys, and the main cardinalities. A user can have multiple cart, wishlist, library, review, and order records. A game can belong to multiple genres through the `game_genres` junction table. Each order item records the game and purchase-time price.
+
+```mermaid
+erDiagram
+  USERS ||--o{ CART_ITEMS : has
+  GAMES ||--o{ CART_ITEMS : appears_in
+  USERS ||--o{ ORDERS : places
+  ORDERS ||--|{ ORDER_ITEMS : contains
+  GAMES ||--o{ ORDER_ITEMS : sold_as
+  USERS ||--o{ USER_LIBRARY : owns
+  GAMES ||--o{ USER_LIBRARY : owned_by
+  ORDER_ITEMS ||--o| USER_LIBRARY : grants
+  USERS ||--o{ WISHLIST : saves
+  GAMES ||--o{ WISHLIST : saved_by
+  USERS ||--o{ REVIEWS : writes
+  GAMES ||--o{ REVIEWS : receives
+  DEVELOPERS ||--o{ GAMES : develops
+  PUBLISHERS ||--o{ GAMES : publishes
+  GAMES ||--o{ GAME_GENRES : classified_as
+  GENRES ||--o{ GAME_GENRES : classifies
+  GAMES ||--o{ GAME_MEDIA : has
+
+  USERS {
+    bigint user_id PK
+    varchar username UK
+    varchar email UK
+    varchar role
+  }
+  DEVELOPERS {
+    bigint developer_id PK
+    varchar developer_name UK
+  }
+  PUBLISHERS {
+    bigint publisher_id PK
+    varchar publisher_name UK
+  }
+  GAMES {
+    bigint game_id PK
+    varchar title
+    bigint developer_id FK
+    bigint publisher_id FK
+    numeric price
+    jsonb system_requirements
+  }
+  GENRES {
+    bigint genre_id PK
+    varchar genre_name UK
+  }
+  GAME_GENRES {
+    bigint game_id PK, FK
+    bigint genre_id PK, FK
+  }
+  GAME_MEDIA {
+    bigint media_id PK
+    bigint game_id FK
+    text image_url
+  }
+  CART_ITEMS {
+    bigint user_id PK, FK
+    bigint game_id PK, FK
+    timestamptz added_at
+  }
+  ORDERS {
+    bigint order_id PK
+    bigint user_id FK
+    numeric total_amount
+    varchar order_status
+  }
+  ORDER_ITEMS {
+    bigint order_item_id PK
+    bigint order_id FK
+    bigint game_id FK
+    numeric purchase_price
+  }
+  USER_LIBRARY {
+    bigint library_id PK
+    bigint user_id FK
+    bigint game_id FK
+    bigint order_item_id FK
+  }
+  WISHLIST {
+    bigint wishlist_id PK
+    bigint user_id FK
+    bigint game_id FK
+  }
+  REVIEWS {
+    bigint review_id PK
+    bigint user_id FK
+    bigint game_id FK
+    smallint rating
+  }
+```
+
 ### Relationships and integrity
 
 - One developer or publisher can be associated with many games. Games and genres use the game_genres junction table.
@@ -59,7 +154,15 @@ The schema has 13 related tables. The complete SQL is in ../database/schema.sql;
 - Foreign keys preserve referential integrity. CHECK constraints validate prices, discounts, roles, order statuses, and ratings.
 - A database trigger prevents a user from reviewing a game that is not in their library. Indexes support catalog filtering and account history queries.
 
-The schema targets Third Normal Form. Developers, publishers, and genres are stored once in dedicated tables; many-to-many relationships use junction tables. Review aggregates are computed from review rows instead of duplicating them in the game record.
+### Normalization
+
+The relational tables are designed to reach Third Normal Form (3NF), which reduces duplicate facts and the insert, update, and delete anomalies that duplication can cause.
+
+1. **First Normal Form (1NF):** Each row has a primary key, and ordinary columns hold one value for that row. Repeating genre columns are avoided: each game/genre association is a separate `game_genres` row. User collections and reviews are also represented as rows rather than lists stored on a user or game. `games.system_requirements` is a deliberate PostgreSQL JSONB exception for flexible hardware-spec keys; it is not used for core relationships or transaction data.
+2. **Second Normal Form (2NF):** Non-key facts depend on the complete key. In `cart_items`, `added_at` describes a particular user/game pair; in `game_genres`, the composite key is entirely identifying, so there are no non-key attributes that could depend on only one part. Descriptive facts such as a developer's name are kept in `developers`, not repeated across games.
+3. **Third Normal Form (3NF):** Non-key facts depend on the key, not on another non-key fact. A game stores `developer_id` and `publisher_id`, while their names belong to their own tables. Genre labels are stored once in `genres`. Ratings and review text belong to `reviews`, and rating averages/counts are calculated from review rows instead of copied into `games`.
+
+`order_items.purchase_price` intentionally records the amount charged at purchase time; it must not change when the catalog price changes. `orders.total_amount` is also retained as a checkout snapshot for the completed order and should be written consistently with its order items inside the checkout transaction. These are explicit historical/transaction design choices, not catalog descriptions. The remaining schema and exact constraints are in `../database/schema.sql`.
 
 ## 3. Frontend and backend
 
