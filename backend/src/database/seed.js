@@ -26,14 +26,17 @@ const games = [
   { title:'Hades II', app:1145350, developer:'Supergiant Games', publisher:'Supergiant Games', date:'2024-05-06', price:29.99, discount:0, genres:['Action','Indie','RPG'], featured:false, description:'Battle beyond the Underworld using dark sorcery in this next chapter of the rogue-like dungeon crawler.' },
 ];
 
-export async function seedDatabase() {
+export async function seedDatabase({ includeDemoAccounts = process.env.VERCEL !== '1' } = {}) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    const passwordHash = await bcrypt.hash('gamevault123', 10);
-    const player = await client.query(`INSERT INTO users(username,email,password_hash,role,display_name,profile_bio) VALUES('gamer','gamer@gamevault.local',$1,'user','Vault Explorer','Collecting worlds, one game at a time.') ON CONFLICT(email) DO UPDATE SET username=EXCLUDED.username RETURNING user_id`, [passwordHash]);
-    const admin = await client.query(`INSERT INTO users(username,email,password_hash,role,display_name) VALUES('admin','admin@gamevault.local',$1,'admin','Vault Admin') ON CONFLICT(email) DO UPDATE SET username=EXCLUDED.username,role='admin' RETURNING user_id`, [passwordHash]);
-    const playerId=player.rows[0].user_id;
+    let playerId = null;
+    if (includeDemoAccounts && process.env.DEMO_PASSWORD) {
+      const passwordHash = await bcrypt.hash(process.env.DEMO_PASSWORD, 10);
+      const player = await client.query(`INSERT INTO users(username,email,password_hash,role,display_name,profile_bio) VALUES('gamer','gamer@gamevault.local',$1,'user','Vault Explorer','Collecting worlds, one game at a time.') ON CONFLICT(email) DO UPDATE SET username=EXCLUDED.username RETURNING user_id`, [passwordHash]);
+      await client.query(`INSERT INTO users(username,email,password_hash,role,display_name) VALUES('admin','admin@gamevault.local',$1,'admin','Vault Admin') ON CONFLICT(email) DO UPDATE SET username=EXCLUDED.username,role='admin'`, [passwordHash]);
+      playerId = player.rows[0].user_id;
+    }
     const genreNames=['Action','Adventure','RPG','Strategy','Simulation','Sports','Horror','Indie','Puzzle','Open World'];
     for(const name of genreNames) await client.query('INSERT INTO genres(genre_name) VALUES($1) ON CONFLICT(genre_name) DO NOTHING',[name]);
     const gameIds={};
@@ -47,15 +50,17 @@ export async function seedDatabase() {
       for(const genreName of item.genres){const genre=await client.query('SELECT genre_id FROM genres WHERE genre_name=$1',[genreName]);await client.query('INSERT INTO game_genres(game_id,genre_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[gameId,genre.rows[0].genre_id]);}
       await client.query('INSERT INTO game_media(game_id,image_url,caption,sort_order) VALUES($1,$2,$3,1) ON CONFLICT DO NOTHING',[gameId,image,`${item.title} artwork`]);
     }
-    const owned=['Stardew Valley','Portal 2','Hades'];
-    const order=await client.query('INSERT INTO orders(user_id,total_amount) SELECT $1,COALESCE(SUM(ROUND(g.price*(100-g.discount_percentage)/100.0,2)),0) FROM games g WHERE g.title=ANY($2::text[]) AND NOT EXISTS(SELECT 1 FROM orders WHERE user_id=$1) RETURNING order_id,total_amount',[playerId,owned]);
-    if(order.rowCount){
-      for(const title of owned){const id=gameIds[title];const game=await client.query('SELECT price,discount_percentage FROM games WHERE game_id=$1',[id]);const cost=(Number(game.rows[0].price)*(100-Number(game.rows[0].discount_percentage))/100).toFixed(2);const item=await client.query('INSERT INTO order_items(order_id,game_id,purchase_price) VALUES($1,$2,$3) RETURNING order_item_id',[order.rows[0].order_id,id,cost]);await client.query('INSERT INTO user_library(user_id,game_id,order_item_id) VALUES($1,$2,$3) ON CONFLICT(user_id,game_id) DO NOTHING',[playerId,id,item.rows[0].order_item_id]);}
+    if (playerId) {
+      const owned=['Stardew Valley','Portal 2','Hades'];
+      const order=await client.query('INSERT INTO orders(user_id,total_amount) SELECT $1,COALESCE(SUM(ROUND(g.price*(100-g.discount_percentage)/100.0,2)),0) FROM games g WHERE g.title=ANY($2::text[]) AND NOT EXISTS(SELECT 1 FROM orders WHERE user_id=$1) RETURNING order_id,total_amount',[playerId,owned]);
+      if(order.rowCount){
+        for(const title of owned){const id=gameIds[title];const game=await client.query('SELECT price,discount_percentage FROM games WHERE game_id=$1',[id]);const cost=(Number(game.rows[0].price)*(100-Number(game.rows[0].discount_percentage))/100).toFixed(2);const item=await client.query('INSERT INTO order_items(order_id,game_id,purchase_price) VALUES($1,$2,$3) RETURNING order_item_id',[order.rows[0].order_id,id,cost]);await client.query('INSERT INTO user_library(user_id,game_id,order_item_id) VALUES($1,$2,$3) ON CONFLICT(user_id,game_id) DO NOTHING',[playerId,id,item.rows[0].order_item_id]);}
+      }
+      await client.query('INSERT INTO wishlist(user_id,game_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[playerId,gameIds['Elden Ring']]);
+      await client.query('INSERT INTO reviews(user_id,game_id,rating,review_text) VALUES($1,$2,5,$3) ON CONFLICT(user_id,game_id) DO NOTHING',[playerId,gameIds['Stardew Valley'],'A cozy game I keep coming back to. Great soundtrack and lots to discover.']);
     }
-    await client.query('INSERT INTO wishlist(user_id,game_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[playerId,gameIds['Elden Ring']]);
-    await client.query('INSERT INTO reviews(user_id,game_id,rating,review_text) VALUES($1,$2,5,$3) ON CONFLICT(user_id,game_id) DO NOTHING',[playerId,gameIds['Stardew Valley'],'A cozy game I keep coming back to. Great soundtrack and lots to discover.']);
     await client.query('COMMIT');
-    console.log(`Seeded ${games.length} games, ${genreNames.length} genres, and demo accounts.`);
+    console.log(`Seeded ${games.length} games and ${genreNames.length} genres${playerId ? ', plus local demo accounts' : ''}.`);
   }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
 }
 

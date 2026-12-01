@@ -52,7 +52,7 @@ npm install
 cp .env.example .env
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a private random `JWT_SECRET` in `.env`; never commit `.env`.
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a private random `JWT_SECRET` in `.env`; never commit `.env`. For local demo accounts, set your own `DEMO_PASSWORD` in `.env` and the same value as `VITE_DEMO_PASSWORD` in `frontend/.env.local`. Never commit either file.
 
 ### 2. Start the app with the no-install local database
 
@@ -84,10 +84,10 @@ You can also run frontend and API separately with `npm run dev:web` and `npm run
 
 | Role | Username | Password |
 |---|---|---|
-| Player | `gamer` | `gamevault123` |
-| Administrator | `admin` | `gamevault123` |
+| Player | `gamer` | Your local `DEMO_PASSWORD` |
+| Administrator | `admin` | Your local `DEMO_PASSWORD` |
 
-These credentials are for local coursework only. Change them before any public deployment.
+These local demo accounts are created only when `DEMO_PASSWORD` is set. Hosted deployments seed the catalog but do not create shared player or administrator accounts; visitors can register their own accounts.
 
 ## Database design
 

@@ -35,7 +35,7 @@ Base URL: `http://localhost:4000/api`. JSON request/response bodies. Protected r
 POST /api/auth/login
 Content-Type: application/json
 
-{"username":"gamer","password":"gamevault123"}
+{"username":"gamer","password":"<your-local-demo-password>"}
 ```
 
 Use the returned `token` as a Bearer token for protected routes. Add a game with `POST /api/cart`, then call `POST /api/orders/checkout` with an empty JSON body. Checkout returns the order and purchased items; an empty cart returns `400`.

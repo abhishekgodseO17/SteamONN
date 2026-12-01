@@ -13,7 +13,7 @@ export function ensureHostedDatabase() {
     const schemaPath = path.resolve(here, '../../../database/schema.sql');
     initialization = fs.readFile(schemaPath, 'utf8')
       .then((schema) => pool.query(schema))
-      .then(() => seedDatabase())
+      .then(() => seedDatabase({ includeDemoAccounts: false }))
       .catch((error) => {
         initialization = undefined;
         throw error;
