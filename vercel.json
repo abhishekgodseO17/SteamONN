@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/[...path].js": {
+    "api/index.js": {
       "includeFiles": "database/schema.sql"
     },
     "api/auth/login.js": {
@@ -24,6 +24,7 @@
     { "source": "/wishlist", "destination": "/index.html" },
     { "source": "/orders/(.*)", "destination": "/index.html" },
     { "source": "/profile", "destination": "/index.html" },
-    { "source": "/admin", "destination": "/index.html" }
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/api/:path*", "destination": "/api/index?path=:path*" }
   ]
 }
