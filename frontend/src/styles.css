@@ -288,3 +288,8 @@ body { background: #080808; }
   .launcher-sidebar .nav-link small { position: static; margin-left: auto; }
   .launcher-sidebar .sidebar-bottom { justify-content: flex-start; padding-left: 10px; padding-right: 10px; }
 }
+@media (min-width: 761px) {
+  .launcher-workspace { transition: grid-template-columns .22s ease; }
+  .launcher-workspace:has(> .launcher-sidebar:hover),
+  .launcher-workspace:has(> .launcher-sidebar:focus-within) { grid-template-columns: 268px minmax(0, 1fr); }
+}
