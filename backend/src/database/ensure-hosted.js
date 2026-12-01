@@ -52,16 +52,39 @@ async function ensureHostedAdminAccount(connection) {
   if (!username && !email && !password) return;
   if (!username || !email || !password) throw new Error('SteamONN administrator credentials are incomplete.');
   const passwordHash = await bcrypt.hash(password, 12);
+  const { rows: usernameMatches } = await connection.query(
+    'SELECT user_id FROM users WHERE LOWER(username) = LOWER($1) LIMIT 1',
+    [username],
+  );
+
+  if (usernameMatches[0]) {
+    await connection.query(`
+      UPDATE users
+      SET password_hash = $1, role = 'admin', display_name = 'SteamONN Administrator'
+      WHERE user_id = $2
+    `, [passwordHash, usernameMatches[0].user_id]);
+    return;
+  }
+
+  const { rows: emailMatches } = await connection.query(
+    'SELECT user_id FROM users WHERE LOWER(email) = LOWER($1) LIMIT 1',
+    [email],
+  );
+
+  if (emailMatches[0]) {
+    await connection.query(`
+      UPDATE users
+      SET username = $1, password_hash = $2, role = 'admin', display_name = 'SteamONN Administrator'
+      WHERE user_id = $3
+    `, [username, passwordHash, emailMatches[0].user_id]);
+    return;
+  }
+
   await connection.query(`
     INSERT INTO users (username, email, password_hash, role, display_name)
     VALUES ($1, $2, $3, 'admin', 'SteamONN Administrator')
-    ON CONFLICT (email) DO UPDATE SET
-      username = EXCLUDED.username,
-      password_hash = EXCLUDED.password_hash,
-      role = 'admin'
   `, [username, email, passwordHash]);
 }
-
 async function hasSeededCatalog(connection) {
   const schema = await connection.query("SELECT to_regclass('public.games') IS NOT NULL AS ready");
   if (!schema.rows[0].ready) return false;
