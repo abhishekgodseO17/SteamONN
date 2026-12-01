@@ -1,4 +1,4 @@
-# GameVault database design
+# SteamONN database design
 
 ## Entity relationship diagram
 
