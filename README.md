@@ -1,0 +1,106 @@
+# GameVault — Discover. Play. Collect.
+
+GameVault is a Steam-inspired digital game marketplace built as a university relational database project. It uses a PostgreSQL database, an Express REST API, and a React storefront. The project is a classroom demo: checkout creates an order and library entitlement, but it does not charge real money.
+
+## Features
+
+- Browse a database-backed catalog, search by title/developer, filter by genre, price, or sale, and sort results.
+- Register, sign in/out, and switch between demo accounts.
+- Maintain a per-user cart and wishlist; simulated checkout is one PostgreSQL transaction.
+- View purchased games and order history; write, edit, and delete reviews after purchase.
+- Admin-only dashboard and catalog/genre CRUD, with user and order inspection.
+- Responsive dark storefront, game details, user profile, and seed data for 22 games.
+
+## Technology
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS 4, React Router, Lucide React, Axios |
+| Backend | Node.js 20+, Express 5, JWT, bcryptjs |
+| Database | PostgreSQL 16, `pg` connection pool |
+| Local database | Docker Compose |
+
+## Repository layout
+
+```text
+backend/src/       Express app, auth middleware, REST routes, DB init and seed
+database/          PostgreSQL schema and ERD
+frontend/src/      React app, reusable components, pages, auth context
+docs/              Project report, API reference, verification checklist
+docker-compose.yml Local PostgreSQL service
+```
+
+## Recreate the project locally
+
+### Requirements
+
+- Node.js 20.19+ (Node 22 LTS recommended)
+- npm 10+
+- Docker Desktop (or a PostgreSQL 16 server you manage yourself)
+
+### 1. Install and configure
+
+```bash
+git clone https://github.com/abhishekgodseO17/GameVault.git
+cd GameVault
+npm install
+cp .env.example .env
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a private random `JWT_SECRET` in `.env`; never commit `.env`.
+
+### 2. Start PostgreSQL and create the schema/demo data
+
+```bash
+docker compose up -d db
+npm run db:init
+```
+
+`db:init` applies `database/schema.sql`, then inserts demo accounts, genres, 22 games, a sample purchase/order, wishlist entries, and reviews. It is safe to run again for the same development database.
+
+### 3. Start both apps
+
+```bash
+npm run dev
+```
+
+- Storefront: <http://localhost:5173>
+- REST API: <http://localhost:4000/api>
+- Health check: <http://localhost:4000/api/health>
+
+You can also run frontend and API separately with `npm run dev:web` and `npm run dev:api`.
+
+### Demo accounts
+
+| Role | Username | Password |
+|---|---|---|
+| Player | `gamer` | `gamevault123` |
+| Administrator | `admin` | `gamevault123` |
+
+These credentials are for local coursework only. Change them before any public deployment.
+
+## Database design
+
+The schema is in [`database/schema.sql`](database/schema.sql); the entity relationship diagram and normalization notes are in [`database/erd.md`](database/erd.md). The design separates users, games, developers, publishers, genres, and transaction records. Many-to-many relationships use junction tables (`game_genres`, `order_items`); user-specific cart, library, wishlist, and reviews reference both the user and game. Foreign keys, uniqueness, checks, indexes, and a review-ownership trigger enforce core rules in PostgreSQL.
+
+## API reference
+
+See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example request shapes. The API is mounted at `/api`; authenticated requests use `Authorization: Bearer <token>`.
+
+## Report and verification
+
+- [`docs/project-report.md`](docs/project-report.md): submission-ready project report.
+- [`docs/verification-checklist.md`](docs/verification-checklist.md): feature-by-feature manual verification record.
+- Screenshots: add captures under `docs/screenshots/` while running the seeded app. The report includes the required capture list and caption slots.
+
+## Troubleshooting
+
+- **API says database unavailable:** ensure Docker Desktop is running, then run `docker compose up -d db`; verify `.env` matches the compose credentials.
+- **Port already in use:** change `PORT` in `.env` or stop the process using port 4000/5173.
+- **No catalog rows:** run `npm run db:init` after the database is available.
+- **Game images fail:** cover art uses public Steam CDN artwork; the UI displays a branded fallback if a remote image cannot load.
+- **Windows script policy:** use `npm.cmd` in PowerShell if `npm` is blocked by local script policy.
+
+## Academic demonstration
+
+Suggested 5-minute flow: explain the ERD and one-to-many/many-to-many relationships; sign in as `gamer`; search and wishlist a game; add it to cart and check out; show the generated order and library row; submit a review; then switch to `admin` and demonstrate catalog and genre CRUD. No payment is collected.

@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+frontend/dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+data/*.sqlite*
+outputs/
+work/
