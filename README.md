@@ -91,6 +91,7 @@ See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example requ
 
 - [`docs/project-report.md`](docs/project-report.md): submission-ready project report.
 - [`docs/verification-checklist.md`](docs/verification-checklist.md): feature-by-feature manual verification record.
+- [`docs/presentation.html`](docs/presentation.html): a short, browser-based class presentation (arrow keys or on-screen controls).
 - Screenshots: add captures under `docs/screenshots/` while running the seeded app. The report includes the required capture list and caption slots.
 
 ## Troubleshooting

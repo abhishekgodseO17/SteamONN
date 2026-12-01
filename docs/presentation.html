@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GameVault — Class Demo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080e19;--panel:#101a2b;--line:#283751;--text:#f3f6fc;--muted:#9eabc0;--blue:#79a8ff;--cyan:#62e6dc;--purple:#ae8bff;--green:#79ddb0;--gold:#f3c77d;font-family:Inter,Segoe UI,Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 14%,#202954 0,transparent 34%),radial-gradient(ellipse at 12% 88%,#123545 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;overflow:hidden}
+    .deck{width:min(1120px,94vw);height:min(640px,86vh);position:relative}.slide{display:none;position:absolute;inset:0;padding:64px 76px 76px;background:linear-gradient(145deg,rgba(17,27,45,.96),rgba(8,14,25,.92));border:1px solid var(--line);border-radius:18px;box-shadow:0 32px 100px #0008;overflow:hidden}.slide.active{display:flex;flex-direction:column;animation:enter .24s ease-out}@keyframes enter{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:800}.brand b{color:var(--purple)}h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:54px 0 18px;max-width:850px}h1 span{color:var(--blue)}h2{font-size:42px;letter-spacing:-.04em;margin:20px 0 28px}p{font-size:19px;line-height:1.55;color:var(--muted);max-width:850px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);font-weight:800}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}.col{padding:20px 0;border-top:2px solid var(--line)}.col strong{font-size:18px;color:var(--text)}.col p{font-size:16px;margin:10px 0 0}.architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:18px;margin:38px 0 26px}.node{padding:24px 14px;text-align:center;border:1px solid var(--line);background:#121e31;border-radius:10px}.node strong{display:block;font-size:19px}.node small{display:block;color:var(--muted);margin-top:8px}.arrow{font-size:28px;color:var(--cyan)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}.step{border-top:2px solid var(--blue);padding:16px 0}.step i{font-style:normal;color:var(--cyan);font-size:13px;font-weight:800}.step strong{display:block;margin:10px 0 7px;font-size:16px}.step span{display:block;color:var(--muted);font-size:14px;line-height:1.45}.schema{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:4px 0}.table{border:1px solid var(--line);border-radius:8px;padding:14px;background:#0b1321}.table b{color:var(--cyan)}.table span{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:6px}.relation{color:var(--purple);font-size:14px;padding:8px 2px}.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;color:#71819c;font-size:12px}.nav{position:absolute;bottom:18px;right:26px;display:flex;align-items:center;gap:12px}.nav button{background:#1b2c46;color:var(--text);border:1px solid #354a69;border-radius:7px;padding:9px 14px;font-size:14px;cursor:pointer}.nav button:hover{background:#273d60}.count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:48px;text-align:center}.callout{border-left:3px solid var(--gold);padding:12px 18px;color:#d4dcec;background:#141b29;margin-top:24px;font-size:16px}.demo{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}.demo span{border:1px solid var(--line);border-radius:8px;padding:14px 18px;color:var(--muted)}.demo b{color:var(--text)}
+    @media(max-width:700px){.deck{height:92vh;width:96vw}.slide{padding:32px 25px 72px;overflow:auto}.columns,.flow,.schema{grid-template-columns:1fr}.architecture{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.foot{padding-bottom:10px}h2{font-size:32px}}
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="GameVault presentation">
+    <section class="slide active" aria-label="Slide 1 of 5">
+      <div class="brand">GAME<span>VAULT</span></div>
+      <h1>Discover.<br><span>Play. Collect.</span></h1>
+      <div class="eyebrow">A relational database game marketplace</div>
+      <p>A Steam-inspired coursework project that connects a game store, REST API, and PostgreSQL database.</p>
+      <div class="foot"><span>Database Systems · 2026</span><span>01 / 05</span></div>
+    </section>
+    <section class="slide" aria-label="Slide 2 of 5">
+      <div class="eyebrow">01 · SYSTEM DESIGN</div><h2>Three layers, one application</h2>
+      <div class="architecture">
+        <div class="node"><strong>React + Vite</strong><small>Store, account, library, admin</small></div><div class="arrow">→</div>
+        <div class="node"><strong>Express REST API</strong><small>Validation, JWT, business rules</small></div><div class="arrow">→</div>
+        <div class="node"><strong>PostgreSQL</strong><small>Normalized tables, constraints, transactions</small></div>
+      </div>
+      <div class="columns"><div class="col"><strong>Frontend</strong><p>Catalog data is loaded from API routes; React manages navigation and session state.</p></div><div class="col"><strong>Backend</strong><p>Parameterized SQL protects queries; JWT middleware scopes user and admin actions.</p></div><div class="col"><strong>Database</strong><p>Foreign keys and checks enforce data rules, even when requests change.</p></div></div>
+      <div class="foot"><span>JavaScript · SQL · Node · React · PostgreSQL</span><span>02 / 05</span></div>
+    </section>
+    <section class="slide" aria-label="Slide 3 of 5">
+      <div class="eyebrow">02 · RELATIONAL MODEL</div><h2>Keep each fact in its place</h2>
+      <div class="schema">
+        <div class="table"><b>games</b><span>game_id · developer_id · publisher_id · price</span></div><div class="table"><b>developers</b><span>developer_id · developer_name</span></div><div class="table"><b>publishers</b><span>publisher_id · publisher_name</span></div>
+      </div><div class="relation">developers 1 → many games &nbsp; · &nbsp; publishers 1 → many games</div>
+      <div class="schema">
+        <div class="table"><b>games</b><span>game_id</span></div><div class="table"><b>game_genres</b><span>game_id + genre_id</span></div><div class="table"><b>genres</b><span>genre_id · genre_name</span></div>
+      </div><div class="relation">games many ↔ many genres, resolved with the game_genres junction table</div>
+      <div class="callout">Reviews are unique per user/game pair. A database trigger checks that the reviewer owns the game.</div>
+      <div class="foot"><span>See database/schema.sql and database/erd.md</span><span>03 / 05</span></div>
+    </section>
+    <section class="slide" aria-label="Slide 4 of 5">
+      <div class="eyebrow">03 · DATABASE TRANSACTION</div><h2>Checkout stays consistent</h2>
+      <p>One simulated checkout turns the cart into an order and grants owned games. PostgreSQL commits the set together or rolls it all back.</p>
+      <div class="flow"><div class="step"><i>01</i><strong>Lock cart</strong><span>Read the signed-in player's items.</span></div><div class="step"><i>02</i><strong>Check ownership</strong><span>Reject duplicates already in the library.</span></div><div class="step"><i>03</i><strong>Create order</strong><span>Store total and purchase-time prices.</span></div><div class="step"><i>04</i><strong>Grant access</strong><span>Insert order items and library rows.</span></div><div class="step"><i>05</i><strong>Commit</strong><span>Clear cart; roll back on any error.</span></div></div>
+      <div class="callout">This is a demo checkout. It does not charge a payment method.</div>
+      <div class="foot"><span>Key concept: ACID transaction for related writes</span><span>04 / 05</span></div>
+    </section>
+    <section class="slide" aria-label="Slide 5 of 5">
+      <div class="eyebrow">04 · LIVE DEMONSTRATION</div><h2>Show the full data journey</h2>
+      <div class="flow"><div class="step"><i>01</i><strong>Explore</strong><span>Search, browse by genre, filter by price or sale.</span></div><div class="step"><i>02</i><strong>Save</strong><span>Wishlist and add a game to the cart.</span></div><div class="step"><i>03</i><strong>Purchase</strong><span>Complete simulated checkout.</span></div><div class="step"><i>04</i><strong>Own + review</strong><span>Open the library and submit a rating.</span></div><div class="step"><i>05</i><strong>Admin</strong><span>Manage catalog and genres.</span></div></div>
+      <div class="demo"><span>Player demo: <b>gamer / gamevault123</b></span><span>Admin demo: <b>admin / gamevault123</b></span></div>
+      <p style="font-size:15px;margin-top:20px">Local setup: Docker PostgreSQL → <code>npm run db:init</code> → <code>npm run dev</code>. Storefront: localhost:5173.</p>
+      <div class="foot"><span>GameVault · Discover. Play. Collect.</span><span>05 / 05</span></div>
+    </section>
+    <nav class="nav" aria-label="Slide controls"><button id="prev" type="button" aria-label="Previous slide">← Back</button><span class="count" id="count">1 / 5</span><button id="next" type="button" aria-label="Next slide">Next →</button></nav>
+  </main>
+  <script>
+    const slides=[...document.querySelectorAll('.slide')];let current=0;
+    function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',i!==current)});document.getElementById('count').textContent=`${current+1} / ${slides.length}`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1}
+    document.getElementById('prev').addEventListener('click',()=>show(current-1));document.getElementById('next').addEventListener('click',()=>show(current+1));document.addEventListener('keydown',event=>{if(['ArrowRight',' ','PageDown'].includes(event.key)){event.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1)}});show(0);
+  </script>
+</body>
+</html>
