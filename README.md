@@ -46,8 +46,8 @@ docker-compose.yml Local PostgreSQL service
 ### 1. Install and configure
 
 ```bash
-git clone https://github.com/abhishekgodseO17/GameVault.git
-cd GameVault
+git clone https://github.com/abhishekgodseO17/SteamONN.git
+cd SteamONN
 npm install
 cp .env.example .env
 ```
@@ -99,10 +99,11 @@ See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example requ
 
 ## Report and verification
 
-- [`docs/project-report.md`](docs/project-report.md): submission-ready project report.
+- [`docs/project-report.md`](docs/project-report.md): project documentation and report source.
+- [`docs/SteamONN_Project_Documentation.docx`](docs/SteamONN_Project_Documentation.docx): editable Word report for submission.
 - [`docs/verification-checklist.md`](docs/verification-checklist.md): feature-by-feature manual verification record.
-- [`docs/presentation.html`](docs/presentation.html): a short, browser-based class presentation (arrow keys or on-screen controls).
-- Screenshots: add captures under `docs/screenshots/` while running the seeded app. The report includes the required capture list and caption slots.
+- [`docs/presentation.html`](docs/presentation.html): a short, browser-based black-and-gold class presentation (arrow keys or on-screen controls).
+- Screenshots for the class submission can be saved under `docs/screenshots/` while running the seeded app.
 
 ## Troubleshooting
 

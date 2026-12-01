@@ -3,65 +3,87 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SteamONN — Class Demo</title>
+  <title>SteamONN Project Presentation</title>
   <style>
-    :root{color-scheme:dark;--bg:#080e19;--panel:#101a2b;--line:#283751;--text:#f3f6fc;--muted:#9eabc0;--blue:#79a8ff;--cyan:#62e6dc;--purple:#ae8bff;--green:#79ddb0;--gold:#f3c77d;font-family:Inter,Segoe UI,Arial,sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 14%,#202954 0,transparent 34%),radial-gradient(ellipse at 12% 88%,#123545 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;overflow:hidden}
-    .deck{width:min(1120px,94vw);height:min(640px,86vh);position:relative}.slide{display:none;position:absolute;inset:0;padding:64px 76px 76px;background:linear-gradient(145deg,rgba(17,27,45,.96),rgba(8,14,25,.92));border:1px solid var(--line);border-radius:18px;box-shadow:0 32px 100px #0008;overflow:hidden}.slide.active{display:flex;flex-direction:column;animation:enter .24s ease-out}@keyframes enter{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
-    .brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:800}.brand b{color:var(--purple)}h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:54px 0 18px;max-width:850px}h1 span{color:var(--blue)}h2{font-size:42px;letter-spacing:-.04em;margin:20px 0 28px}p{font-size:19px;line-height:1.55;color:var(--muted);max-width:850px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);font-weight:800}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}.col{padding:20px 0;border-top:2px solid var(--line)}.col strong{font-size:18px;color:var(--text)}.col p{font-size:16px;margin:10px 0 0}.architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:18px;margin:38px 0 26px}.node{padding:24px 14px;text-align:center;border:1px solid var(--line);background:#121e31;border-radius:10px}.node strong{display:block;font-size:19px}.node small{display:block;color:var(--muted);margin-top:8px}.arrow{font-size:28px;color:var(--cyan)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}.step{border-top:2px solid var(--blue);padding:16px 0}.step i{font-style:normal;color:var(--cyan);font-size:13px;font-weight:800}.step strong{display:block;margin:10px 0 7px;font-size:16px}.step span{display:block;color:var(--muted);font-size:14px;line-height:1.45}.schema{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:4px 0}.table{border:1px solid var(--line);border-radius:8px;padding:14px;background:#0b1321}.table b{color:var(--cyan)}.table span{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:6px}.relation{color:var(--purple);font-size:14px;padding:8px 2px}.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;color:#71819c;font-size:12px}.nav{position:absolute;bottom:18px;right:26px;display:flex;align-items:center;gap:12px}.nav button{background:#1b2c46;color:var(--text);border:1px solid #354a69;border-radius:7px;padding:9px 14px;font-size:14px;cursor:pointer}.nav button:hover{background:#273d60}.count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:48px;text-align:center}.callout{border-left:3px solid var(--gold);padding:12px 18px;color:#d4dcec;background:#141b29;margin-top:24px;font-size:16px}.demo{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}.demo span{border:1px solid var(--line);border-radius:8px;padding:14px 18px;color:var(--muted)}.demo b{color:var(--text)}
-    @media(max-width:700px){.deck{height:92vh;width:96vw}.slide{padding:32px 25px 72px;overflow:auto}.columns,.flow,.schema{grid-template-columns:1fr}.architecture{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.foot{padding-bottom:10px}h2{font-size:32px}}
+    :root{color-scheme:dark;--bg:#090909;--text:#f5f3eb;--muted:#c7c4ba;--gold:#d7b84b;font-family:Arial,Segoe UI,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;overflow:hidden}
+    .deck{width:min(1280px,96vw);height:min(720px,92vh);position:relative}.slide{display:none;position:absolute;inset:0;padding:64px 7% 78px;overflow:auto}.slide.active{display:flex;flex-direction:column;animation:enter .2s ease-out}@keyframes enter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .eyebrow{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-.04em;margin:56px 0 16px}h2{font-size:clamp(32px,4vw,46px);line-height:1.08;letter-spacing:-.035em;margin:22px 0 24px}p{font-size:20px;line-height:1.5;color:var(--muted);max-width:1000px}.subtitle{color:var(--gold);font-size:27px;font-weight:700;margin:0 0 22px}.steps,.columns{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:44px}.columns{grid-template-columns:repeat(3,1fr);gap:46px}.step,.column{border-top:1px solid #49412c;padding-top:16px}.number{display:block;color:var(--gold);font-size:16px;font-weight:700;margin-bottom:18px}.step strong,.column strong{display:block;font-size:23px;margin-bottom:14px}.step p,.column p{font-size:17px;margin:0;line-height:1.45}.flow{margin-top:42px;color:var(--gold);font-size:20px;line-height:1.9}.links{margin-top:auto;padding-top:24px;font-size:16px;line-height:1.8}.links a{color:var(--text);text-decoration-color:var(--gold);text-underline-offset:4px}.small{font-size:14px;color:var(--muted);margin-top:14px}.controls{position:absolute;bottom:18px;right:24px;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:14px}.controls button{border:1px solid #756532;background:#17150e;color:var(--text);border-radius:3px;padding:9px 14px;font-size:14px;cursor:pointer}.controls button:hover{background:#282211}.controls button:disabled{opacity:.4;cursor:default}.count{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+    @media(max-width:720px){body{overflow:auto}.deck{height:96vh}.slide{padding:34px 26px 80px}.steps,.columns{grid-template-columns:repeat(2,1fr);gap:22px}.step strong,.column strong{font-size:20px}p{font-size:17px}.subtitle{font-size:22px}}
   </style>
 </head>
 <body>
-  <main class="deck" aria-label="SteamONN presentation">
-    <section class="slide active" aria-label="Slide 1 of 5">
-      <div class="brand">GAME<span>VAULT</span></div>
-      <h1>Discover.<br><span>Play. Collect.</span></h1>
-      <div class="eyebrow">A relational database game marketplace</div>
-      <p>A Steam-inspired coursework project that connects a game store, REST API, and PostgreSQL database.</p>
-      <div class="foot"><span>Database Systems · 2026</span><span>01 / 05</span></div>
+  <main class="deck" aria-label="SteamONN project presentation">
+    <section class="slide active" aria-label="Slide 1 of 6">
+      <div class="eyebrow">Database Systems Project</div>
+      <h1>SteamONN</h1>
+      <div class="subtitle">A Steam-Inspired Digital Game Marketplace</div>
+      <p>A relational database project with a React storefront, Express API, and PostgreSQL.</p>
     </section>
-    <section class="slide" aria-label="Slide 2 of 5">
-      <div class="eyebrow">01 · SYSTEM DESIGN</div><h2>Three layers, one application</h2>
-      <div class="architecture">
-        <div class="node"><strong>React + Vite</strong><small>Store, account, library, admin</small></div><div class="arrow">→</div>
-        <div class="node"><strong>Express REST API</strong><small>Validation, JWT, business rules</small></div><div class="arrow">→</div>
-        <div class="node"><strong>PostgreSQL</strong><small>Normalized tables, constraints, transactions</small></div>
+    <section class="slide" aria-label="Slide 2 of 6">
+      <div class="eyebrow">Project Overview</div>
+      <h2>What the application does</h2>
+      <p>Players browse a catalog, create accounts, and keep their collections tied to their own database records.</p>
+      <div class="steps">
+        <div class="step"><span class="number">01</span><strong>Browse</strong><p>Search, sort and filter 22 seeded games.</p></div>
+        <div class="step"><span class="number">02</span><strong>Save</strong><p>Add games to a personal wishlist or cart.</p></div>
+        <div class="step"><span class="number">03</span><strong>Checkout</strong><p>Create an order and library records in one transaction.</p></div>
+        <div class="step"><span class="number">04</span><strong>Review</strong><p>Review games the signed-in player owns.</p></div>
       </div>
-      <div class="columns"><div class="col"><strong>Frontend</strong><p>Catalog data is loaded from API routes; React manages navigation and session state.</p></div><div class="col"><strong>Backend</strong><p>Parameterized SQL protects queries; JWT middleware scopes user and admin actions.</p></div><div class="col"><strong>Database</strong><p>Foreign keys and checks enforce data rules, even when requests change.</p></div></div>
-      <div class="foot"><span>JavaScript · SQL · Node · React · PostgreSQL</span><span>02 / 05</span></div>
+      <p class="flow">Administrators can create, edit and delete games and genres.</p>
     </section>
-    <section class="slide" aria-label="Slide 3 of 5">
-      <div class="eyebrow">02 · RELATIONAL MODEL</div><h2>Keep each fact in its place</h2>
-      <div class="schema">
-        <div class="table"><b>games</b><span>game_id · developer_id · publisher_id · price</span></div><div class="table"><b>developers</b><span>developer_id · developer_name</span></div><div class="table"><b>publishers</b><span>publisher_id · publisher_name</span></div>
-      </div><div class="relation">developers 1 → many games &nbsp; · &nbsp; publishers 1 → many games</div>
-      <div class="schema">
-        <div class="table"><b>games</b><span>game_id</span></div><div class="table"><b>game_genres</b><span>game_id + genre_id</span></div><div class="table"><b>genres</b><span>genre_id · genre_name</span></div>
-      </div><div class="relation">games many ↔ many genres, resolved with the game_genres junction table</div>
-      <div class="callout">Reviews are unique per user/game pair. A database trigger checks that the reviewer owns the game.</div>
-      <div class="foot"><span>See database/schema.sql and database/erd.md</span><span>03 / 05</span></div>
+    <section class="slide" aria-label="Slide 3 of 6">
+      <div class="eyebrow">System Architecture</div>
+      <h2>Three layers share the work</h2>
+      <div class="columns">
+        <div class="column"><strong>React + Vite</strong><p>Store, game details, account, library and admin pages.</p></div>
+        <div class="column"><strong>Express API</strong><p>Validates input and access, then runs parameterized SQL.</p></div>
+        <div class="column"><strong>PostgreSQL</strong><p>Stores catalog and player data with keys and constraints.</p></div>
+      </div>
+      <p class="flow">Browser → HTTP → Express → SQL → PostgreSQL</p>
+      <p class="small">Local development uses embedded PGlite or PostgreSQL in Docker. Production runs on Vercel with Neon PostgreSQL.</p>
     </section>
-    <section class="slide" aria-label="Slide 4 of 5">
-      <div class="eyebrow">03 · DATABASE TRANSACTION</div><h2>Checkout stays consistent</h2>
-      <p>One simulated checkout turns the cart into an order and grants owned games. PostgreSQL commits the set together or rolls it all back.</p>
-      <div class="flow"><div class="step"><i>01</i><strong>Lock cart</strong><span>Read the signed-in player's items.</span></div><div class="step"><i>02</i><strong>Check ownership</strong><span>Reject duplicates already in the library.</span></div><div class="step"><i>03</i><strong>Create order</strong><span>Store total and purchase-time prices.</span></div><div class="step"><i>04</i><strong>Grant access</strong><span>Insert order items and library rows.</span></div><div class="step"><i>05</i><strong>Commit</strong><span>Clear cart; roll back on any error.</span></div></div>
-      <div class="callout">This is a demo checkout. It does not charge a payment method.</div>
-      <div class="foot"><span>Key concept: ACID transaction for related writes</span><span>04 / 05</span></div>
+    <section class="slide" aria-label="Slide 4 of 6">
+      <div class="eyebrow">Relational Database</div>
+      <h2>Thirteen tables represent related facts</h2>
+      <p>The catalog, player records and purchases stay in separate tables linked by primary and foreign keys.</p>
+      <div class="columns">
+        <div class="column"><strong>Catalog</strong><p>Developers and publishers relate to games. Games and genres connect through the game_genres junction table. game_media stores game images.</p></div>
+        <div class="column"><strong>Player Records</strong><p>Users connect to cart_items, wishlist, user_library, and reviews. Each record belongs to its player.</p></div>
+        <div class="column"><strong>Orders</strong><p>Users place orders. Order items reference games and keep the purchase-time price.</p></div>
+      </div>
+      <p class="flow">Composite keys and unique constraints prevent duplicate relationship rows.</p>
     </section>
-    <section class="slide" aria-label="Slide 5 of 5">
-      <div class="eyebrow">04 · LIVE DEMONSTRATION</div><h2>Show the full data journey</h2>
-      <div class="flow"><div class="step"><i>01</i><strong>Explore</strong><span>Search, browse by genre, filter by price or sale.</span></div><div class="step"><i>02</i><strong>Save</strong><span>Wishlist and add a game to the cart.</span></div><div class="step"><i>03</i><strong>Purchase</strong><span>Complete simulated checkout.</span></div><div class="step"><i>04</i><strong>Own + review</strong><span>Open the library and submit a rating.</span></div><div class="step"><i>05</i><strong>Admin</strong><span>Manage catalog and genres.</span></div></div>
-      <div class="demo"><span>Player demo: <b>gamer</b></span><span>Admin demo: <b>admin</b></span></div>
-      <p style="font-size:12px">Set your own local demo password in DEMO_PASSWORD before initialization; hosted deployments do not use shared demo accounts.</p>
-      <p style="font-size:15px;margin-top:20px">Local setup: <code>npm run dev:local</code> starts the embedded PostgreSQL engine, seeds the database, and opens the apps. Storefront: localhost:5173.</p>
-      <div class="foot"><span>SteamONN · Discover. Play. Collect.</span><span>05 / 05</span></div>
+    <section class="slide" aria-label="Slide 5 of 6">
+      <div class="eyebrow">Integrity and Transactions</div>
+      <h2>Checkout keeps related writes together</h2>
+      <p>One PostgreSQL transaction creates the order and grants game ownership.</p>
+      <div class="steps">
+        <div class="step"><span class="number">01</span><strong>Read and validate</strong><p>Lock the cart rows and reject games the player already owns.</p></div>
+        <div class="step"><span class="number">02</span><strong>Record purchase</strong><p>Create an order and order items with purchase-time prices.</p></div>
+        <div class="step"><span class="number">03</span><strong>Grant ownership</strong><p>Insert library rows and clear cart and wishlist entries.</p></div>
+        <div class="step"><span class="number">04</span><strong>Finish atomically</strong><p>Commit the complete change set or roll it back on error.</p></div>
+      </div>
+      <p class="flow">Foreign keys, CHECK and UNIQUE constraints, and a review-ownership trigger protect data rules.</p>
     </section>
-    <nav class="nav" aria-label="Slide controls"><button id="prev" type="button" aria-label="Previous slide">← Back</button><span class="count" id="count">1 / 5</span><button id="next" type="button" aria-label="Next slide">Next →</button></nav>
+    <section class="slide" aria-label="Slide 6 of 6">
+      <div class="eyebrow">Class Demonstration</div>
+      <h2>A short demo shows the data flow</h2>
+      <div class="steps">
+        <div class="step"><span class="number">01</span><strong>Browse</strong><p>Search and open a game.</p></div>
+        <div class="step"><span class="number">02</span><strong>Sign in</strong><p>Use a local demo account or register.</p></div>
+        <div class="step"><span class="number">03</span><strong>Check out</strong><p>Add to cart and run simulated checkout.</p></div>
+        <div class="step"><span class="number">04</span><strong>Verify</strong><p>Show the order and library entry.</p></div>
+      </div>
+      <p class="flow">Stack: JavaScript, SQL, React 19, Vite, Tailwind CSS 4, Express 5, PostgreSQL</p>
+      <div class="links">Local demo: <code>npm run dev:local</code><br />Live site: <a href="https://steamonn.vercel.app">steamonn.vercel.app</a><br />Repository: <a href="https://github.com/abhishekgodseO17/SteamONN">github.com/abhishekgodseO17/SteamONN</a></div>
+      <p class="small">Checkout is simulated. Production users register their own accounts.</p>
+    </section>
+    <nav class="controls" aria-label="Slide controls"><button id="prev" type="button" aria-label="Previous slide">Back</button><span class="count" id="count" aria-live="polite">1 / 6</span><button id="next" type="button" aria-label="Next slide">Next</button></nav>
   </main>
   <script>
     const slides=[...document.querySelectorAll('.slide')];let current=0;
-    function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',i!==current)});document.getElementById('count').textContent=`${current+1} / ${slides.length}`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1}
+    function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',String(i!==current))});document.getElementById('count').textContent=`${current+1} / ${slides.length}`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1}
     document.getElementById('prev').addEventListener('click',()=>show(current-1));document.getElementById('next').addEventListener('click',()=>show(current+1));document.addEventListener('keydown',event=>{if(['ArrowRight',' ','PageDown'].includes(event.key)){event.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1)}});show(0);
   </script>
 </body>
