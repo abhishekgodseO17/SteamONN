@@ -52,7 +52,7 @@ npm install
 cp .env.example .env
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a private random `JWT_SECRET` in `.env`; never commit `.env`. For local demo accounts, set your own `DEMO_PASSWORD` in `.env` and the same value as `VITE_DEMO_PASSWORD` in `frontend/.env.local`. Never commit either file.
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a private random `JWT_SECRET` in `.env`; never commit `.env`. For Docker, also set `POSTGRES_PASSWORD` and a matching `DATABASE_URL` in `.env`. For local demo accounts, set your own `DEMO_PASSWORD` in `.env` and the same value as `VITE_DEMO_PASSWORD` in `frontend/.env.local`. Never commit either file.
 
 ### 2. Start the app with the no-install local database
 
