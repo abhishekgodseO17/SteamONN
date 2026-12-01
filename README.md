@@ -52,7 +52,7 @@ On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a 
 ### 2. Start PostgreSQL and create the schema/demo data
 
 ```bash
-docker compose up -d db
+docker compose up -d postgres
 npm run db:init
 ```
 
@@ -96,7 +96,7 @@ See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example requ
 
 ## Troubleshooting
 
-- **API says database unavailable:** ensure Docker Desktop is running, then run `docker compose up -d db`; verify `.env` matches the compose credentials.
+- **API says database unavailable:** ensure Docker Desktop is running, then run `docker compose up -d postgres`; verify `.env` matches the compose credentials.
 - **Port already in use:** change `PORT` in `.env` or stop the process using port 4000/5173.
 - **No catalog rows:** run `npm run db:init` after the database is available.
 - **Game images fail:** cover art uses public Steam CDN artwork; the UI displays a branded fallback if a remote image cannot load.
