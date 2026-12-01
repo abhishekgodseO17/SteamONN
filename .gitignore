@@ -1,6 +1,7 @@
 node_modules/
 .pnpm-store/
 frontend/dist/
+public/
 .env
 .env.*
 !.env.example
@@ -8,5 +9,6 @@ frontend/dist/
 .DS_Store
 coverage/
 data/*.sqlite*
+data/gamevault-pglite/
 outputs/
 work/

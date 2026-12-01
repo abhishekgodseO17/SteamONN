@@ -1,6 +1,6 @@
-# GameVault — Discover. Play. Collect.
+# SteamONN — Discover. Play. Collect.
 
-GameVault is a Steam-inspired digital game marketplace built as a university relational database project. It uses a PostgreSQL database, an Express REST API, and a React storefront. The project is a classroom demo: checkout creates an order and library entitlement, but it does not charge real money.
+SteamONN is a Steam-inspired digital game marketplace built as a university relational database project. It uses a PostgreSQL database, an Express REST API, and a React storefront. The project is a classroom demo: checkout creates an order and library entitlement, but it does not charge real money.
 
 ## Features
 
@@ -9,7 +9,7 @@ GameVault is a Steam-inspired digital game marketplace built as a university rel
 - Maintain a per-user cart and wishlist; simulated checkout is one PostgreSQL transaction.
 - View purchased games and order history; write, edit, and delete reviews after purchase.
 - Admin-only dashboard and catalog/genre CRUD, with user and order inspection.
-- Responsive dark storefront, game details, user profile, and seed data for 22 games.
+- Responsive black-and-gold storefront, hover-expanding navigation, game details, user profile, and seed data for 22 games.
 
 ## Technology
 
@@ -18,7 +18,8 @@ GameVault is a Steam-inspired digital game marketplace built as a university rel
 | Frontend | React 19, Vite, Tailwind CSS 4, React Router, Lucide React, Axios |
 | Backend | Node.js 20+, Express 5, JWT, bcryptjs |
 | Database | PostgreSQL 16, `pg` connection pool |
-| Local database | Docker Compose |
+| Hosted database | Neon PostgreSQL through Vercel Marketplace |
+| Local database | Docker Compose or embedded PGlite |
 
 ## Repository layout
 
@@ -36,7 +37,7 @@ docker-compose.yml Local PostgreSQL service
 
 - Node.js 20.19+ (Node 22 LTS recommended)
 - npm 10+
-- Docker Desktop (or a PostgreSQL 16 server you manage yourself)
+- Docker Desktop (optional, for PostgreSQL 16) or use the included embedded PostgreSQL demo runtime
 
 ### 1. Install and configure
 
@@ -49,20 +50,25 @@ cp .env.example .env
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Set a private random `JWT_SECRET` in `.env`; never commit `.env`.
 
-### 2. Start PostgreSQL and create the schema/demo data
+### 2. Start the app with the no-install local database
+
+This starts an embedded PostgreSQL engine with persistent files in `data/gamevault-pglite/`, initializes the schema and demo records, then starts the API and frontend:
+
+```bash
+npm run dev:local
+```
+
+The embedded database is for local coursework/demo use. For a standard PostgreSQL 16 server, use the Docker option below.
+
+### Standard PostgreSQL 16 setup with Docker
 
 ```bash
 docker compose up -d postgres
 npm run db:init
+npm run dev
 ```
 
 `db:init` applies `database/schema.sql`, then inserts demo accounts, genres, 22 games, a sample purchase/order, wishlist entries, and reviews. It is safe to run again for the same development database.
-
-### 3. Start both apps
-
-```bash
-npm run dev
-```
 
 - Storefront: <http://localhost:5173>
 - REST API: <http://localhost:4000/api>
@@ -96,7 +102,7 @@ See [`docs/API.md`](docs/API.md) for routes, auth requirements, and example requ
 
 ## Troubleshooting
 
-- **API says database unavailable:** ensure Docker Desktop is running, then run `docker compose up -d postgres`; verify `.env` matches the compose credentials.
+- **API says database unavailable:** for the quick path run `npm run dev:local`; for Docker, ensure Docker Desktop is running, then run `docker compose up -d postgres` and `npm run db:init`.
 - **Port already in use:** change `PORT` in `.env` or stop the process using port 4000/5173.
 - **No catalog rows:** run `npm run db:init` after the database is available.
 - **Game images fail:** cover art uses public Steam CDN artwork; the UI displays a branded fallback if a remote image cannot load.

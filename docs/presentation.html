@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>GameVault — Class Demo</title>
+  <title>SteamONN — Class Demo</title>
   <style>
     :root{color-scheme:dark;--bg:#080e19;--panel:#101a2b;--line:#283751;--text:#f3f6fc;--muted:#9eabc0;--blue:#79a8ff;--cyan:#62e6dc;--purple:#ae8bff;--green:#79ddb0;--gold:#f3c77d;font-family:Inter,Segoe UI,Arial,sans-serif}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 14%,#202954 0,transparent 34%),radial-gradient(ellipse at 12% 88%,#123545 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;overflow:hidden}
@@ -13,7 +13,7 @@
   </style>
 </head>
 <body>
-  <main class="deck" aria-label="GameVault presentation">
+  <main class="deck" aria-label="SteamONN presentation">
     <section class="slide active" aria-label="Slide 1 of 5">
       <div class="brand">GAME<span>VAULT</span></div>
       <h1>Discover.<br><span>Play. Collect.</span></h1>
@@ -53,8 +53,8 @@
       <div class="eyebrow">04 · LIVE DEMONSTRATION</div><h2>Show the full data journey</h2>
       <div class="flow"><div class="step"><i>01</i><strong>Explore</strong><span>Search, browse by genre, filter by price or sale.</span></div><div class="step"><i>02</i><strong>Save</strong><span>Wishlist and add a game to the cart.</span></div><div class="step"><i>03</i><strong>Purchase</strong><span>Complete simulated checkout.</span></div><div class="step"><i>04</i><strong>Own + review</strong><span>Open the library and submit a rating.</span></div><div class="step"><i>05</i><strong>Admin</strong><span>Manage catalog and genres.</span></div></div>
       <div class="demo"><span>Player demo: <b>gamer / gamevault123</b></span><span>Admin demo: <b>admin / gamevault123</b></span></div>
-      <p style="font-size:15px;margin-top:20px">Local setup: Docker PostgreSQL → <code>npm run db:init</code> → <code>npm run dev</code>. Storefront: localhost:5173.</p>
-      <div class="foot"><span>GameVault · Discover. Play. Collect.</span><span>05 / 05</span></div>
+      <p style="font-size:15px;margin-top:20px">Local setup: <code>npm run dev:local</code> starts the embedded PostgreSQL engine, seeds the database, and opens the apps. Storefront: localhost:5173.</p>
+      <div class="foot"><span>SteamONN · Discover. Play. Collect.</span><span>05 / 05</span></div>
     </section>
     <nav class="nav" aria-label="Slide controls"><button id="prev" type="button" aria-label="Previous slide">← Back</button><span class="count" id="count">1 / 5</span><button id="next" type="button" aria-label="Next slide">Next →</button></nav>
   </main>

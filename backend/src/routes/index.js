@@ -120,7 +120,7 @@ router.delete('/genres/:id', authenticate, requireAdmin, async (req, res, next) 
 });
 
 router.get('/cart', authenticate, async (req, res, next) => {
-  try { const result = await query(`SELECT ${cartGameColumns} FROM cart_items ci JOIN games g USING(game_id) JOIN developers d USING(developer_id) LEFT JOIN game_genres gg USING(game_id) LEFT JOIN genres ge USING(genre_id) WHERE ci.user_id=$1 GROUP BY ci.game_id,g.game_id,d.developer_id ORDER BY ci.added_at DESC`, [req.auth.userId]); res.json(result.rows); }
+  try { const result = await query(`SELECT ${cartGameColumns} FROM cart_items ci JOIN games g USING(game_id) JOIN developers d USING(developer_id) LEFT JOIN game_genres gg USING(game_id) LEFT JOIN genres ge USING(genre_id) WHERE ci.user_id=$1 GROUP BY ci.game_id,g.game_id,d.developer_id,ci.added_at ORDER BY ci.added_at DESC`, [req.auth.userId]); res.json(result.rows); }
   catch (error) { next(error); }
 });
 router.post('/cart', authenticate, async (req, res, next) => {

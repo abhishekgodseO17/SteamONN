@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:local": "node scripts/dev-local.js",
     "dev:api": "node --watch backend/src/index.js",
     "dev:web": "vite --config frontend/vite.config.js --host 0.0.0.0",
     "start": "node backend/src/index.js",
@@ -12,7 +13,9 @@
     "db:seed": "node backend/src/database/seed.js",
     "build": "vite build --config frontend/vite.config.js"
   },
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
     "axios": "^1.8.0",
     "bcryptjs": "^3.0.2",
@@ -27,6 +30,8 @@
     "react-router-dom": "^7.1.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.3.2",
+    "@electric-sql/pglite-socket": "^0.0.7",
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",

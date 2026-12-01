@@ -1,12 +1,12 @@
-# GameVault Project Report
+# SteamONN Project Report
 
-**Project:** GameVault — A Steam-Inspired Digital Game Marketplace  
+**Project:** SteamONN — A Steam-Inspired Digital Game Marketplace
 **Course focus:** Relational database systems and full-stack application development  
 **Prepared:** November 2026
 
 ## 1. Introduction and objectives
 
-GameVault is a teaching-scale digital game marketplace. It demonstrates how a relational database supports a real application workflow, from catalog search through purchase records and a personal game library. The objective is to connect a modern frontend to a REST API and PostgreSQL, while keeping the data model and transaction rules understandable in a classroom presentation.
+SteamONN is a teaching-scale digital game marketplace. It demonstrates how a relational database supports a real application workflow, from catalog search through purchase records and a personal game library. The objective is to connect a modern frontend to a REST API and PostgreSQL, while keeping the data model and transaction rules understandable in a classroom presentation.
 
 ## 2. System overview
 
@@ -50,7 +50,7 @@ The `/api` REST layer provides account registration/login, public game and genre
 
 ## 7. Frontend
 
-The responsive interface includes a store, game detail and review view, sign-in/register forms, cart, checkout confirmation, library, wishlist, order history, profile editor, and admin studio. Shared navigation and game cards reduce repetition. A dark navy interface with cyan and purple accents supports the GameVault brand identity without copying Steam's logo or exact page layout.
+The responsive interface includes a store, game detail and review view, sign-in/register forms, cart, checkout confirmation, library, wishlist, order history, profile editor, and admin studio. Shared navigation and game cards reduce repetition. A black interface with gold accents supports the SteamONN brand identity without copying Steam's logo or exact page layout.
 
 ## 8. Setup and demonstration
 
@@ -80,4 +80,4 @@ The verification checklist records what is implemented and what has been execute
 
 ## 12. Conclusion
 
-GameVault demonstrates the path from a normalized relational schema to a working API and user-facing application. Its most useful database concepts are junction tables, foreign keys, unique/check constraints, derived aggregates, ownership validation, and a multi-step transaction. The local recreation guide and ERD make the implementation explainable and reproducible for a classroom submission.
+SteamONN demonstrates the path from a normalized relational schema to a working API and user-facing application. Its most useful database concepts are junction tables, foreign keys, unique/check constraints, derived aggregates, ownership validation, and a multi-step transaction. The local recreation guide and ERD make the implementation explainable and reproducible for a classroom submission.

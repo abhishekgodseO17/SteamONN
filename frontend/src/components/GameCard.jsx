@@ -26,7 +26,7 @@ export default function GameCard({ game, onChanged, mode = 'store' }) {
     <Link to={`/games/${game.game_id}`} className="cover-link">
       <div className="game-cover" style={{ '--cover': game.cover_color || '#25365c' }}>
         {cover ? <img src={cover} alt={`${game.title} cover art`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} /> : null}
-        <div className="cover-fallback"><span>GAMEVAULT ORIGINAL</span><strong>{game.title}</strong></div>
+        <div className="cover-fallback"><span>STEAMONN ORIGINAL</span><strong>{game.title}</strong></div>
         {game.discount_percentage > 0 && <span className="discount-badge">-{game.discount_percentage}%</span>}
       </div>
     </Link>

@@ -1,4 +1,4 @@
-# GameVault REST API
+# SteamONN REST API
 
 Base URL: `http://localhost:4000/api`. JSON request/response bodies. Protected routes require `Authorization: Bearer <JWT>`.
 

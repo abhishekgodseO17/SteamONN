@@ -42,6 +42,12 @@ importers:
         specifier: ^7.1.1
         version: 7.18.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: ^0.3.2
+        version: 0.3.2
+      '@electric-sql/pglite-socket':
+        specifier: ^0.0.7
+        version: 0.0.7(@electric-sql/pglite@0.3.2)
       '@tailwindcss/vite':
         specifier: ^4.0.0
         version: 4.3.5(vite@6.4.6(jiti@2.7.0)(lightningcss@1.33.0))
@@ -142,6 +148,15 @@ packages:
   '@babel/types@7.29.15':
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
+
+  '@electric-sql/pglite-socket@0.0.7':
+    resolution: {integrity: sha512-tQVVivHYTICEaR5lxDoIdKxdmsHwvU+j051Q/CPi4tPkN9AgnaQvJ0wkoG4Q/6nx9K2EhEhJi28iNHsrD97mDg==}
+    hasBin: true
+    peerDependencies:
+      '@electric-sql/pglite': 0.3.2
+
+  '@electric-sql/pglite@0.3.2':
+    resolution: {integrity: sha512-zfWWa+V2ViDCY/cmUfRqeWY1yLto+EpxjXnZzenB1TyxsTiXaTWeZFIZw6mac52BsuQm0RjCnisjBtdBaXOI6w==}
 
   '@esbuild/aix-ppc64@0.25.12':
     resolution: {integrity: sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==}
@@ -1504,6 +1519,12 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
+
+  '@electric-sql/pglite-socket@0.0.7(@electric-sql/pglite@0.3.2)':
+    dependencies:
+      '@electric-sql/pglite': 0.3.2
+
+  '@electric-sql/pglite@0.3.2': {}
 
   '@esbuild/aix-ppc64@0.25.12':
     optional: true

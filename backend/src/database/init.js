@@ -6,7 +6,7 @@ import { seedDatabase } from './seed.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 try {
-  await pool.query(await fs.readFile(path.resolve(here, '../../../..', 'database/schema.sql'), 'utf8'));
+  await pool.query(await fs.readFile(path.resolve(here, '../../..', 'database/schema.sql'), 'utf8'));
   console.log('PostgreSQL schema is ready.');
   await seedDatabase();
   console.log('Sample data loaded.');
