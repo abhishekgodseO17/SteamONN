@@ -4,6 +4,15 @@
   "functions": {
     "api/[...path].js": {
       "includeFiles": "database/schema.sql"
+    },
+    "api/auth/login.js": {
+      "includeFiles": "database/schema.sql"
+    },
+    "api/auth/register.js": {
+      "includeFiles": "database/schema.sql"
+    },
+    "api/auth/me.js": {
+      "includeFiles": "database/schema.sql"
     }
   },
   "rewrites": [
