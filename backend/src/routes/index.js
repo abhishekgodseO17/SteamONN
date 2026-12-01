@@ -6,7 +6,7 @@ import { authenticate, requireAdmin, requireOwnership } from '../middleware/auth
 
 const router = Router();
 const catalogColumns = `g.game_id, g.title, g.description, g.release_date, g.price::text, g.discount_percentage,
-    g.cover_image, g.banner_image, g.is_featured, g.created_at,
+    g.cover_image, g.banner_image, g.system_requirements, g.is_featured, g.created_at,
     d.developer_name, p.publisher_name,
     COALESCE(ARRAY_AGG(DISTINCT ge.genre_name) FILTER (WHERE ge.genre_name IS NOT NULL), '{}') AS genres,
     COALESCE(AVG(r.rating), 0)::numeric(3,1) AS average_rating,
