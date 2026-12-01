@@ -8,5 +8,11 @@ api.interceptors.request.use((config) => {
 });
 
 export function errorMessage(error) {
-  return error.response?.data?.error || error.message || 'Something went wrong.';
+  const responseError = error.response?.data?.error;
+  if (typeof responseError === 'string') return responseError;
+  if (responseError && typeof responseError === 'object') {
+    if (typeof responseError.message === 'string') return responseError.message;
+    if (typeof responseError.code === 'string') return `Request failed (${responseError.code}).`;
+  }
+  return typeof error.message === 'string' ? error.message : 'Something went wrong. Please try again.';
 }
