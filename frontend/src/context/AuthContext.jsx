@@ -12,6 +12,7 @@ export function AuthProvider({ children }) {
   const value = useMemo(() => ({
     user, loading,
     async login(credentials) { const { data } = await api.post('/auth/login', credentials); localStorage.setItem('gamevault_token', data.token); setUser(data.user); return data.user; },
+    async adminLogin(credentials) { const { data } = await api.post('/auth/admin/login', credentials); localStorage.setItem('gamevault_token', data.token); setUser(data.user); return data.user; },
     async register(details) { const { data } = await api.post('/auth/register', details); localStorage.setItem('gamevault_token', data.token); setUser(data.user); return data.user; },
     logout() { localStorage.removeItem('gamevault_token'); setUser(null); },
     setUser,

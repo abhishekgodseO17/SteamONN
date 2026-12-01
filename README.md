@@ -89,6 +89,10 @@ You can also run frontend and API separately with `npm run dev:web` and `npm run
 
 These local demo accounts are created only when `DEMO_PASSWORD` is set. Hosted deployments seed the catalog but do not create shared player or administrator accounts; visitors can register their own accounts.
 
+### Administrator sign-in
+
+The sidebar includes an **Administrator login** entry at `/admin/login`. This uses a separate API sign-in that rejects player accounts; administrator features remain protected by role checks. For the hosted Vercel deployment, configure `STEAMONN_ADMIN_USERNAME`, `STEAMONN_ADMIN_EMAIL`, and `STEAMONN_ADMIN_PASSWORD` as sensitive Production environment variables. On first API request, SteamONN creates or refreshes that administrator account in the linked PostgreSQL database. Never put production credentials in source control. After sign-in, the admin tools are at `/admin`.
+
 ## Database design
 
 The schema is in [`database/schema.sql`](database/schema.sql); the entity relationship diagram and normalization notes are in [`database/erd.md`](database/erd.md). The design separates users, games, developers, publishers, genres, and transaction records. Many-to-many relationships use junction tables (`game_genres`, `order_items`); user-specific cart, library, wishlist, and reviews reference both the user and game. Foreign keys, uniqueness, checks, indexes, and a review-ownership trigger enforce core rules in PostgreSQL.

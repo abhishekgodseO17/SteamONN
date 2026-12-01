@@ -11,13 +11,14 @@ import AdminPage from './pages/AdminPage';
 import OrderPage from './pages/OrderPage';
 
 function RequireAuth({ children }) { const { user, loading } = useAuth(); const location = useLocation(); if (loading) return <div className="loading-page">Opening your vault…</div>; return user ? children : <Navigate to="/login" state={{ from: location.pathname }} replace />; }
-function RequireAdmin({ children }) { const { user, loading } = useAuth(); if (loading) return <div className="loading-page">Opening your vault…</div>; return user?.role === 'admin' ? children : <Navigate to="/" replace />; }
+function RequireAdmin({ children }) { const { user, loading } = useAuth(); const location = useLocation(); if (loading) return <div className="loading-page">Opening your vault…</div>; if (!user) return <Navigate to="/admin/login" state={{ from: location.pathname }} replace />; return user.role === 'admin' ? children : <Navigate to="/" replace />; }
 
 export default function App() {
   return <Routes>
     <Route element={<Layout />}>
       <Route index element={<Store />} />
       <Route path="login" element={<AuthPage mode="login" />} />
+      <Route path="admin/login" element={<AuthPage mode="admin" />} />
       <Route path="register" element={<AuthPage mode="register" />} />
       <Route path="games/:id" element={<GameDetails />} />
       <Route path="cart" element={<RequireAuth><CartPage /></RequireAuth>} />

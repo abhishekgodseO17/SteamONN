@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import bcrypt from 'bcryptjs';
 import { pool } from './db.js';
 import { seedDatabase } from './seed.js';
 
@@ -18,7 +19,10 @@ export function ensureHostedDatabase() {
 }
 
 async function initializeHostedDatabase() {
-  if (await hasSeededCatalog(pool)) return;
+  if (await hasSeededCatalog(pool)) {
+    await ensureHostedAdminAccount(pool);
+    return;
+  }
 
   const client = await pool.connect();
   const lockKeys = [731042, 1];
@@ -32,12 +36,30 @@ async function initializeHostedDatabase() {
     const schema = await fs.readFile(schemaPath, 'utf8');
     await client.query(schema);
     await seedDatabase({ includeDemoAccounts: false, connection: client });
+    await ensureHostedAdminAccount(client);
   } finally {
     if (lockAcquired) {
       await client.query('SELECT pg_advisory_unlock($1, $2)', lockKeys).catch(() => {});
     }
     client.release();
   }
+}
+
+async function ensureHostedAdminAccount(connection) {
+  const username = process.env.STEAMONN_ADMIN_USERNAME?.trim();
+  const email = process.env.STEAMONN_ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.STEAMONN_ADMIN_PASSWORD;
+  if (!username && !email && !password) return;
+  if (!username || !email || !password) throw new Error('SteamONN administrator credentials are incomplete.');
+  const passwordHash = await bcrypt.hash(password, 12);
+  await connection.query(`
+    INSERT INTO users (username, email, password_hash, role, display_name)
+    VALUES ($1, $2, $3, 'admin', 'SteamONN Administrator')
+    ON CONFLICT (email) DO UPDATE SET
+      username = EXCLUDED.username,
+      password_hash = EXCLUDED.password_hash,
+      role = 'admin'
+  `, [username, email, passwordHash]);
 }
 
 async function hasSeededCatalog(connection) {

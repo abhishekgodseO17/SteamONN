@@ -38,15 +38,18 @@ router.post('/auth/register', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-router.post('/auth/login', async (req, res, next) => {
+async function authenticateLogin(req, res, next, adminOnly = false) {
   try {
     const login = String(req.body.username || req.body.email || '').trim();
     const { rows } = await query('SELECT * FROM users WHERE LOWER(username) = LOWER($1) OR LOWER(email) = LOWER($1)', [login]);
     const user = rows[0];
     if (!user || !(await bcrypt.compare(String(req.body.password || ''), user.password_hash))) return res.status(401).json({ error: 'Username/email or password is incorrect.' });
+    if (adminOnly && user.role !== 'admin') return res.status(403).json({ error: 'This account does not have administrator access.' });
     res.json({ user: formatUser(user), token: signToken(user) });
   } catch (error) { next(error); }
-});
+}
+router.post('/auth/login', (req, res, next) => authenticateLogin(req, res, next));
+router.post('/auth/admin/login', (req, res, next) => authenticateLogin(req, res, next, true));
 
 router.get('/auth/me', authenticate, async (req, res, next) => {
   try { const { rows } = await query('SELECT user_id, username, email, role, display_name, profile_bio, created_at FROM users WHERE user_id = $1', [req.auth.userId]); res.json(rows[0] || null); }

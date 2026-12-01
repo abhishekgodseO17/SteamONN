@@ -17,6 +17,7 @@
   },
   "rewrites": [
     { "source": "/login", "destination": "/index.html" },
+    { "source": "/admin/login", "destination": "/index.html" },
     { "source": "/register", "destination": "/index.html" },
     { "source": "/games/(.*)", "destination": "/index.html" },
     { "source": "/cart", "destination": "/index.html" },
