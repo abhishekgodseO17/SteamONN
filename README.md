@@ -2,6 +2,10 @@
 
 SteamONN is a Steam-inspired digital game marketplace built as a university relational database project. It uses a PostgreSQL database, an Express REST API, and a React storefront. The project is a classroom demo: checkout creates an order and library entitlement, but it does not charge real money.
 
+## Live demo
+
+[Open SteamONN on Vercel](https://steamonn.vercel.app)
+
 ## Features
 
 - Browse a database-backed catalog, search by title/developer, filter by genre, price, or sale, and sort results.

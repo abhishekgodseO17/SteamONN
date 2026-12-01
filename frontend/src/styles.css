@@ -198,7 +198,7 @@ body { background: #080808; }
   transition: width .22s ease, box-shadow .22s ease;
 }
 .launcher-sidebar:hover, .launcher-sidebar:focus-within {
-  width: 218px;
+  width: 268px;
   z-index: 40;
   box-shadow: 16px 0 38px #0009;
 }
@@ -218,7 +218,7 @@ body { background: #080808; }
 .launcher-sidebar:hover .main-nav,
 .launcher-sidebar:focus-within .main-nav { align-items: center; }
 .launcher-sidebar:hover .nav-link,
-.launcher-sidebar:focus-within .nav-link { width: 156px; justify-content: center; padding: 0 12px; }
+.launcher-sidebar:focus-within .nav-link { width: 190px; height: 52px; justify-content: center; padding: 0 16px; font-size: 15px; }
 .launcher-sidebar:hover .nav-link span,
 .launcher-sidebar:focus-within .nav-link span,
 .launcher-sidebar:hover .sidebar-label,
@@ -277,7 +277,7 @@ body { background: #080808; }
   .launcher-sidebar:hover, .launcher-sidebar:focus-within { width: 245px; }
   .launcher-sidebar:not(.sidebar-open):hover, .launcher-sidebar:not(.sidebar-open):focus-within { transform: translateX(-102%); }
   .launcher-sidebar .main-nav { align-items: center; }
-  .launcher-sidebar .nav-link { width: 190px; justify-content: center; padding: 0 12px; }
+  .launcher-sidebar .nav-link { width: 190px; height: 52px; justify-content: center; padding: 0 12px; font-size: 15px; }
   .launcher-sidebar .nav-link span,
   .launcher-sidebar .sidebar-label,
   .launcher-sidebar .sidebar-bottom>span:not(.sidebar-status-dot) {
