@@ -13,8 +13,8 @@ export default function Layout() {
   function search(event) { event.preventDefault(); navigate(`/?search=${encodeURIComponent(query)}`); setMobileOpen(false); }
   const links = [
     ['Store', '/', Gamepad2], ['Categories', '/?browse=genres', Compass], ['Wishlist', '/wishlist', Heart], ['Library', '/library', Library],
-    [user?.role === 'admin' ? 'Admin studio' : 'Administrator login', user?.role === 'admin' ? '/admin' : '/admin/login', Shield],
   ];
+  if (user?.role === 'admin') links.push(['Admin studio', '/admin', Shield]);
   return <div className="app-root launcher-shell">
     <header className="site-header">
       <div className="header-inner">

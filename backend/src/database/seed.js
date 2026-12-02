@@ -26,6 +26,45 @@ const games = [
   { title:'Hades II', app:1145350, developer:'Supergiant Games', publisher:'Supergiant Games', date:'2024-05-06', price:29.99, discount:0, genres:['Action','Indie','RPG'], featured:false, description:'Battle beyond the Underworld using dark sorcery in this next chapter of the rogue-like dungeon crawler.' },
 ];
 
+// Student-project catalog estimates for demonstration. Check each publisher's
+// store page for the latest official specifications before making a purchase.
+const systemRequirements = {
+  'Cyberpunk 2077': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-6700 or AMD Ryzen 5 1600\nMemory: 12 GB RAM\nGraphics: GeForce GTX 1060 6 GB or Radeon RX 580 8 GB\nStorage: 70 GB SSD', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-12700 or AMD Ryzen 7 7800X3D\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 SUPER or Radeon RX 5700 XT\nStorage: 70 GB SSD' },
+  'Elden Ring': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-8400 or AMD Ryzen 3 3300X\nMemory: 12 GB RAM\nGraphics: GeForce GTX 1060 3 GB or Radeon RX 580 4 GB\nStorage: 60 GB', recommended: 'OS: Windows 10/11 64-bit\nProcessor: Intel Core i7-8700K or AMD Ryzen 5 3600X\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1070 8 GB or Radeon RX Vega 56\nStorage: 60 GB' },
+  'Red Dead Redemption 2': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-2500K or AMD FX-6300\nMemory: 8 GB RAM\nGraphics: GeForce GTX 770 2 GB or Radeon R9 280 3 GB\nStorage: 150 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-4770K or AMD Ryzen 5 1500X\nMemory: 12 GB RAM\nGraphics: GeForce GTX 1060 6 GB or Radeon RX 480 4 GB\nStorage: 150 GB' },
+  'Grand Theft Auto V': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core 2 Quad Q6600 or AMD Phenom 9850\nMemory: 4 GB RAM\nGraphics: GeForce 9800 GT 1 GB or Radeon HD 4870 1 GB\nStorage: 105 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-3470 or AMD FX-8350\nMemory: 8 GB RAM\nGraphics: GeForce GTX 660 2 GB or Radeon HD 7870 2 GB\nStorage: 105 GB' },
+  "Baldur's Gate 3": { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-4690 or AMD FX 8350\nMemory: 8 GB RAM\nGraphics: GeForce GTX 970 or Radeon RX 480\nStorage: 150 GB SSD', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-6700K or AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 SUPER or Radeon RX 5700 XT\nStorage: 150 GB SSD' },
+  'The Witcher 3: Wild Hunt': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-2500K or AMD Phenom II X4 940\nMemory: 6 GB RAM\nGraphics: GeForce GTX 660 or Radeon HD 7870\nStorage: 50 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-3770 or AMD FX-8350\nMemory: 8 GB RAM\nGraphics: GeForce GTX 770 or Radeon R9 290\nStorage: 50 GB' },
+  'Resident Evil 4': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-7500 or AMD Ryzen 3 1200\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1050 Ti or Radeon RX 560\nStorage: 60 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-8700 or AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1070 or Radeon RX 5700\nStorage: 60 GB' },
+  'Hogwarts Legacy': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-6600 or AMD Ryzen 5 1400\nMemory: 16 GB RAM\nGraphics: GeForce GTX 960 4 GB or Radeon RX 470 4 GB\nStorage: 85 GB SSD', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-8700 or AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1080 Ti or Radeon RX 5700 XT\nStorage: 85 GB SSD' },
+  'Stardew Valley': { minimum: 'OS: Windows Vista or newer\nProcessor: 2 GHz\nMemory: 2 GB RAM\nGraphics: 256 MB video memory, shader model 3.0\nStorage: 500 MB', recommended: 'OS: Windows 10 64-bit\nProcessor: Dual-core 2.5 GHz\nMemory: 4 GB RAM\nGraphics: Dedicated GPU with 1 GB VRAM\nStorage: 500 MB' },
+  'Terraria': { minimum: 'OS: Windows 7, 8, or 10\nProcessor: 2.0 GHz\nMemory: 2.5 GB RAM\nGraphics: 128 MB video memory, shader model 2.0\nStorage: 200 MB', recommended: 'OS: Windows 10 64-bit\nProcessor: Dual-core 3.0 GHz\nMemory: 4 GB RAM\nGraphics: 256 MB video memory\nStorage: 200 MB' },
+  'Counter-Strike 2': { minimum: 'OS: Windows 10 64-bit\nProcessor: 4 hardware CPU threads\nMemory: 8 GB RAM\nGraphics: DirectX 11-compatible GPU with 1 GB VRAM\nStorage: 85 GB', recommended: 'OS: Windows 10/11 64-bit\nProcessor: Intel Core i5-7500 or AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1060 or Radeon RX 580\nStorage: 85 GB' },
+  'Hades': { minimum: 'OS: Windows 7 64-bit\nProcessor: Dual Core 2.4 GHz\nMemory: 4 GB RAM\nGraphics: 1 GB VRAM, DirectX 10-compatible\nStorage: 15 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Quad Core 3.0 GHz\nMemory: 8 GB RAM\nGraphics: GeForce GTX 750 or equivalent\nStorage: 15 GB' },
+  'Hollow Knight': { minimum: 'OS: Windows 7 64-bit\nProcessor: Intel Core 2 Duo E5200\nMemory: 4 GB RAM\nGraphics: GeForce 9800GTX+ (1 GB)\nStorage: 9 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i3 or equivalent\nMemory: 8 GB RAM\nGraphics: GeForce GTX 560 or equivalent\nStorage: 9 GB' },
+  'Sekiro: Shadows Die Twice': { minimum: 'OS: Windows 7 64-bit\nProcessor: Intel Core i3-2100 or AMD FX-6300\nMemory: 4 GB RAM\nGraphics: GeForce GTX 760 or Radeon HD 7950\nStorage: 25 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-2500K or AMD Ryzen 5 1400\nMemory: 8 GB RAM\nGraphics: GeForce GTX 970 or Radeon RX 570\nStorage: 25 GB' },
+  'Portal 2': { minimum: 'OS: Windows 7 / Vista / XP\nProcessor: 3.0 GHz P4 or equivalent\nMemory: 2 GB RAM\nGraphics: DirectX 9-compatible, 128 MB VRAM\nStorage: 8 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Dual-core 2.5 GHz\nMemory: 4 GB RAM\nGraphics: GeForce GTX 650 or equivalent\nStorage: 8 GB' },
+  'God of War': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-2500K or AMD Ryzen 3 1200\nMemory: 8 GB RAM\nGraphics: GeForce GTX 960 or Radeon R9 290X\nStorage: 70 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-7700K or AMD Ryzen 7 2700\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1070 or Radeon RX 5700\nStorage: 70 GB SSD' },
+  'Black Myth: Wukong': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-8400 or AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1060 6 GB or Radeon RX 580 8 GB\nStorage: 130 GB SSD', recommended: 'OS: Windows 10/11 64-bit\nProcessor: Intel Core i7-9700 or AMD Ryzen 5 5500\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 or Radeon RX 5700 XT\nStorage: 130 GB SSD' },
+  'Subnautica': { minimum: 'OS: Windows Vista SP2 or newer 64-bit\nProcessor: Intel Haswell 2 cores / 4 threads\nMemory: 8 GB RAM\nGraphics: Intel HD 4600 or equivalent\nStorage: 20 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5 / AMD Ryzen 5\nMemory: 8 GB RAM\nGraphics: GeForce GTX 550 Ti or equivalent\nStorage: 20 GB' },
+  'DOOM Eternal': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5-4430 or AMD FX-8320\nMemory: 8 GB RAM\nGraphics: GeForce GTX 970 4 GB or Radeon R9 290 4 GB\nStorage: 80 GB', recommended: 'OS: Windows 10 64-bit\nProcessor: Intel Core i7-6700K or AMD Ryzen 7 1800X\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1080 or Radeon RX Vega 64\nStorage: 80 GB SSD' },
+  'Minecraft Dungeons': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i5 2.8 GHz or equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 660 or AMD Radeon HD 7870\nStorage: 6 GB', recommended: 'OS: Windows 10/11 64-bit\nProcessor: Intel Core i7 2.8 GHz or equivalent\nMemory: 8 GB RAM\nGraphics: GeForce GTX 660 or Radeon HD 7870\nStorage: 6 GB' },
+  'No Man’s Sky': { minimum: 'OS: Windows 10 64-bit\nProcessor: Intel Core i3 or AMD Ryzen 3\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1060 3 GB or Radeon RX 470 4 GB\nStorage: 15 GB', recommended: 'OS: Windows 10/11 64-bit\nProcessor: Intel Core i5 or AMD Ryzen 5\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1660 Ti or Radeon RX 5600 XT\nStorage: 15 GB SSD' },
+  'Hades II': { minimum: 'OS: Windows 10 64-bit\nProcessor: Dual Core 2.4 GHz\nMemory: 8 GB RAM\nGraphics: GeForce GTX 950 or equivalent\nStorage: 10 GB', recommended: 'OS: Windows 10/11 64-bit\nProcessor: Quad Core 3.0 GHz\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1660 or equivalent\nStorage: 10 GB SSD' },
+};
+
+export async function syncSystemRequirements(connection = pool) {
+  await connection.query("ALTER TABLE games ADD COLUMN IF NOT EXISTS system_requirements JSONB NOT NULL DEFAULT '{}'::jsonb");
+  for (const [title, requirements] of Object.entries(systemRequirements)) {
+    await connection.query(
+      `UPDATE games
+       SET system_requirements = $1::jsonb || COALESCE(system_requirements, '{}'::jsonb)
+       WHERE title = $2`,
+      [JSON.stringify(requirements), title],
+    );
+  }
+}
+
 export async function seedDatabase({ includeDemoAccounts = process.env.VERCEL !== '1', connection = null } = {}) {
   const client = connection || await pool.connect();
   try {
@@ -44,8 +83,9 @@ export async function seedDatabase({ includeDemoAccounts = process.env.VERCEL !=
       const dev=await client.query('INSERT INTO developers(developer_name) VALUES($1) ON CONFLICT(developer_name) DO UPDATE SET developer_name=EXCLUDED.developer_name RETURNING developer_id',[item.developer]);
       const pub=await client.query('INSERT INTO publishers(publisher_name) VALUES($1) ON CONFLICT(publisher_name) DO UPDATE SET publisher_name=EXCLUDED.publisher_name RETURNING publisher_id',[item.publisher]);
       const image=`https://cdn.akamai.steamstatic.com/steam/apps/${item.app}/header.jpg`;
-      const game=await client.query(`INSERT INTO games(title,description,developer_id,publisher_id,release_date,price,discount_percentage,cover_image,banner_image,is_featured)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT(title,developer_id) DO UPDATE SET description=EXCLUDED.description,price=EXCLUDED.price,discount_percentage=EXCLUDED.discount_percentage,cover_image=EXCLUDED.cover_image,banner_image=EXCLUDED.banner_image,is_featured=EXCLUDED.is_featured RETURNING game_id`,[item.title,item.description,dev.rows[0].developer_id,pub.rows[0].publisher_id,item.date,item.price,item.discount,image,image,item.featured]);
+      const requirements = systemRequirements[item.title];
+      const game=await client.query(`INSERT INTO games(title,description,developer_id,publisher_id,release_date,price,discount_percentage,cover_image,banner_image,is_featured,system_requirements)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb) ON CONFLICT(title,developer_id) DO UPDATE SET description=EXCLUDED.description,price=EXCLUDED.price,discount_percentage=EXCLUDED.discount_percentage,cover_image=EXCLUDED.cover_image,banner_image=EXCLUDED.banner_image,is_featured=EXCLUDED.is_featured,system_requirements=EXCLUDED.system_requirements RETURNING game_id`,[item.title,item.description,dev.rows[0].developer_id,pub.rows[0].publisher_id,item.date,item.price,item.discount,image,image,item.featured,JSON.stringify(requirements)]);
       const gameId=game.rows[0].game_id;gameIds[item.title]=gameId;
       for(const genreName of item.genres){const genre=await client.query('SELECT genre_id FROM genres WHERE genre_name=$1',[genreName]);await client.query('INSERT INTO game_genres(game_id,genre_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[gameId,genre.rows[0].genre_id]);}
       await client.query('INSERT INTO game_media(game_id,image_url,caption,sort_order) VALUES($1,$2,$3,1) ON CONFLICT DO NOTHING',[gameId,image,`${item.title} artwork`]);

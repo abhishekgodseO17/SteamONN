@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
 import { pool } from './db.js';
-import { seedDatabase } from './seed.js';
+import { seedDatabase, syncSystemRequirements } from './seed.js';
 
 let initialization;
 
@@ -20,6 +20,7 @@ export function ensureHostedDatabase() {
 
 async function initializeHostedDatabase() {
   if (await hasSeededCatalog(pool)) {
+    await syncSystemRequirements(pool);
     await ensureHostedAdminAccount(pool);
     return;
   }
@@ -36,6 +37,7 @@ async function initializeHostedDatabase() {
     const schema = await fs.readFile(schemaPath, 'utf8');
     await client.query(schema);
     await seedDatabase({ includeDemoAccounts: false, connection: client });
+    await syncSystemRequirements(client);
     await ensureHostedAdminAccount(client);
   } finally {
     if (lockAcquired) {

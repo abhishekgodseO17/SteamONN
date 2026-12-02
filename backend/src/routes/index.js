@@ -85,7 +85,7 @@ router.post('/games', authenticate, requireAdmin, async (req, res, next) => {
     const body = validateGame(req.body); await client.query('BEGIN');
     const developer = await client.query('INSERT INTO developers(developer_name) VALUES($1) ON CONFLICT(developer_name) DO UPDATE SET developer_name=EXCLUDED.developer_name RETURNING developer_id', [body.developer]);
     const publisher = await client.query('INSERT INTO publishers(publisher_name) VALUES($1) ON CONFLICT(publisher_name) DO UPDATE SET publisher_name=EXCLUDED.publisher_name RETURNING publisher_id', [body.publisher]);
-    const game = await client.query('INSERT INTO games(title, description, developer_id, publisher_id, release_date, price, discount_percentage, cover_image, banner_image, is_featured) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING game_id', [body.title, body.description, developer.rows[0].developer_id, publisher.rows[0].publisher_id, body.release_date || null, body.price, body.discount_percentage, body.cover_image, body.banner_image, body.is_featured]);
+    const game = await client.query('INSERT INTO games(title, description, developer_id, publisher_id, release_date, price, discount_percentage, cover_image, banner_image, is_featured, system_requirements) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb) RETURNING game_id', [body.title, body.description, developer.rows[0].developer_id, publisher.rows[0].publisher_id, body.release_date || null, body.price, body.discount_percentage, body.cover_image, body.banner_image, body.is_featured, JSON.stringify(body.system_requirements)]);
     await saveGameGenres(client, game.rows[0].game_id, body.genres);
     await client.query('COMMIT'); res.status(201).json({ game_id: game.rows[0].game_id });
   } catch (error) { await client.query('ROLLBACK'); next(error); } finally { client.release(); }
@@ -98,7 +98,7 @@ router.put('/games/:id', authenticate, requireAdmin, async (req, res, next) => {
     await client.query('BEGIN');
     const developer = await client.query('INSERT INTO developers(developer_name) VALUES($1) ON CONFLICT(developer_name) DO UPDATE SET developer_name=EXCLUDED.developer_name RETURNING developer_id', [body.developer]);
     const publisher = await client.query('INSERT INTO publishers(publisher_name) VALUES($1) ON CONFLICT(publisher_name) DO UPDATE SET publisher_name=EXCLUDED.publisher_name RETURNING publisher_id', [body.publisher]);
-    const updated = await client.query('UPDATE games SET title=$1, description=$2, developer_id=$3, publisher_id=$4, release_date=$5, price=$6, discount_percentage=$7, cover_image=$8, banner_image=$9, is_featured=$10 WHERE game_id=$11 RETURNING game_id', [body.title, body.description, developer.rows[0].developer_id, publisher.rows[0].publisher_id, body.release_date || null, body.price, body.discount_percentage, body.cover_image, body.banner_image, body.is_featured, id]);
+    const updated = await client.query('UPDATE games SET title=$1, description=$2, developer_id=$3, publisher_id=$4, release_date=$5, price=$6, discount_percentage=$7, cover_image=$8, banner_image=$9, is_featured=$10, system_requirements=$11::jsonb WHERE game_id=$12 RETURNING game_id', [body.title, body.description, developer.rows[0].developer_id, publisher.rows[0].publisher_id, body.release_date || null, body.price, body.discount_percentage, body.cover_image, body.banner_image, body.is_featured, JSON.stringify(body.system_requirements), id]);
     if (!updated.rowCount) { await client.query('ROLLBACK'); return res.status(404).json({ error: 'Game not found.' }); }
     await saveGameGenres(client, id, body.genres); await client.query('COMMIT'); res.json(updated.rows[0]);
   } catch (error) { await client.query('ROLLBACK'); next(error); } finally { client.release(); }
@@ -219,7 +219,8 @@ function validateGame(body) {
   const price = Number(body.price), discount = Number(body.discount_percentage || 0);
   if (!title || !developer || !publisher) throw Object.assign(new Error('Title, developer, and publisher are required.'), { status: 400 });
   if (!Number.isFinite(price) || price < 0 || !Number.isInteger(discount) || discount < 0 || discount > 90) throw Object.assign(new Error('Price or discount is invalid.'), { status: 400 });
-  return { title, developer, publisher, price: price.toFixed(2), discount_percentage: discount, description: String(body.description || ''), release_date: body.release_date || null, cover_image: String(body.cover_image || ''), banner_image: String(body.banner_image || ''), genres: Array.isArray(body.genres) ? body.genres.map(String) : [], is_featured: Boolean(body.is_featured) };
+  const requirements = body.system_requirements && typeof body.system_requirements === 'object' ? body.system_requirements : {};
+  return { title, developer, publisher, price: price.toFixed(2), discount_percentage: discount, description: String(body.description || ''), release_date: body.release_date || null, cover_image: String(body.cover_image || ''), banner_image: String(body.banner_image || ''), genres: Array.isArray(body.genres) ? body.genres.map(String) : [], is_featured: Boolean(body.is_featured), system_requirements: { minimum: String(requirements.minimum || '').slice(0, 1500), recommended: String(requirements.recommended || '').slice(0, 1500) } };
 }
 async function saveGameGenres(client, gameId, names) {
   await client.query('DELETE FROM game_genres WHERE game_id=$1', [gameId]);

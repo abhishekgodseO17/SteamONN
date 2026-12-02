@@ -7,9 +7,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const databaseCli = path.join(root, 'node_modules', '@electric-sql', 'pglite-socket', 'dist', 'scripts', 'server.js');
 const databaseDir = path.join(root, 'data', 'gameonn-pglite');
+const databasePort = Number(process.env.PGLITE_PORT || 5433);
 const env = {
   ...process.env,
-  DATABASE_URL: process.env.DATABASE_URL || 'postgresql://postgres:' + randomBytes(32).toString('hex') + '@127.0.0.1:5432/postgres',
+  DATABASE_URL: process.env.DATABASE_URL || `postgresql://postgres:${randomBytes(32).toString('hex')}@127.0.0.1:${databasePort}/postgres`,
   JWT_SECRET: process.env.JWT_SECRET || randomBytes(32).toString('hex'),
   PGLITE_DEMO: 'true',
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
@@ -27,7 +28,7 @@ function start(command, args, label) {
   });
   child.once('exit', (code) => {
     if (!shuttingDown && code !== 0) {
-      console.error(`${label} stopped with code ${code} .`);
+      console.error(`${label} stopped with code ${code}.`);
       void shutdown(code || 1);
     }
   });
@@ -39,7 +40,7 @@ function waitForDatabase(server, timeoutMs = 30000) {
   return new Promise((resolve, reject) => {
     const tryConnect = () => {
       if (server.exitCode !== null) return reject(new Error('Embedded PostgreSQL exited before it became ready.'));
-      const socket = net.connect({ host: '127.0.0.1', port: 5432 });
+      const socket = net.connect({ host: '127.0.0.1', port: databasePort });
       socket.once('connect', () => { socket.destroy(); resolve(); });
       socket.once('error', () => {
         socket.destroy();
@@ -55,7 +56,7 @@ function run(command, args, label) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd: root, env, stdio: 'inherit', windowsHide: true });
     child.once('error', reject);
-    child.once('exit', (code) => code === 0 ? resolve() : reject(new Error(`${label} exited with code ${code} .`)));
+    child.once('exit', (code) => code === 0 ? resolve() : reject(new Error(`${label} exited with code ${code}.`)));
   });
 }
 
@@ -75,7 +76,7 @@ process.on('SIGINT', () => { void shutdown(0); });
 process.on('SIGTERM', () => { void shutdown(0); });
 
 try {
-  start(process.execPath, [databaseCli, `--db=${databaseDir}`, '--host=127.0.0.1', '--port=5432'], 'Embedded PostgreSQL');
+  start(process.execPath, [databaseCli, `--db=${databaseDir}`, '--host=127.0.0.1', `--port=${databasePort}`], 'Embedded PostgreSQL');
   await waitForDatabase(children[0]);
   console.log('Embedded PostgreSQL is ready. Creating schema and demo data…');
   await run(process.execPath, ['backend/src/database/init.js'], 'Database initialization');
